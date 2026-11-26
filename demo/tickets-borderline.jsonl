@@ -1,0 +1,16 @@
+{"id": 101, "tier": "efficient", "ticket": "Can you summarise what the Pro plan includes compared with the Business plan?"}
+{"id": 102, "tier": "efficient", "ticket": "I was charged twice this month. Can you tell me why?"}
+{"id": 103, "tier": "efficient", "ticket": "Can your API return results as XML as well as JSON?"}
+{"id": 104, "tier": "efficient", "ticket": "Is our data encrypted at rest and in transit?"}
+{"id": 105, "tier": "efficient", "ticket": "What is the difference between a workspace and a project?"}
+{"id": 106, "tier": "efficient", "ticket": "Do you store customer data inside the EU?"}
+{"id": 107, "tier": "efficient", "ticket": "Our export job has been pending for a while. What should I check first?"}
+{"id": 108, "tier": "efficient", "ticket": "Which browsers are supported by the web app?"}
+{"id": 109, "tier": "capable", "ticket": "Why is the dashboard so slow?"}
+{"id": 110, "tier": "capable", "ticket": "Can I give three tenants separate rate limits on one API key?"}
+{"id": 111, "tier": "capable", "ticket": "Will the new pricing change break our existing integrations?"}
+{"id": 112, "tier": "capable", "ticket": "Should we move to annual billing or stay on monthly, given our growth forecast?"}
+{"id": 113, "tier": "capable", "ticket": "Does the 99.9% SLA still hold for the EU region during the maintenance windows?"}
+{"id": 114, "tier": "capable", "ticket": "Write a regex that validates our internal ticket IDs and explain its edge cases."}
+{"id": 115, "tier": "capable", "ticket": "Here are three complaints from customers this week. What do they have in common and what is the likely root cause?"}
+{"id": 116, "tier": "capable", "ticket": "Can we roll out the new permission model to half our teams first without breaking anyone's access?"}

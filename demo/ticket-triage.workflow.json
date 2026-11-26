@@ -1,0 +1,106 @@
+{
+  "id": "SwitchyardTriage1",
+  "active": false,
+  "name": "Support ticket triage (Switchyard demo)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ticket",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "5f0c1a2e-0001-4a10-9a00-000000000001",
+      "name": "Ticket webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5f0c1a2e-0001-4a10-9a00-0000000000aa"
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "classifier",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are the support assistant for a software product. Answer the customer ticket helpfully and concisely.",
+              "role": "system"
+            },
+            {
+              "content": "={{ $json.body.ticket }}"
+            }
+          ]
+        },
+        "simplify": false,
+        "options": {
+          "maxTokens": 1024
+        }
+      },
+      "id": "5f0c1a2e-0002-4a10-9a00-000000000002",
+      "name": "Ask Switchyard",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "SwitchyardOpenAI1",
+          "name": "Switchyard (OpenAI-compatible)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { answer: $json.choices[0].message.content, answered_by: $json.model, tokens: $json.usage } }}",
+        "options": {}
+      },
+      "id": "5f0c1a2e-0003-4a10-9a00-000000000003",
+      "name": "Respond with answer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Ticket webhook": {
+      "main": [
+        [
+          {
+            "node": "Ask Switchyard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Switchyard": {
+      "main": [
+        [
+          {
+            "node": "Respond with answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

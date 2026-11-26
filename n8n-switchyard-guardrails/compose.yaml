@@ -1,0 +1,48 @@
+services:
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:5688:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - n8n
+      - switchyard-manager
+      - guardrails-manager
+    restart: unless-stopped
+
+  n8n:
+    build:
+      context: .
+      args:
+        N8N_BASE_IMAGE: ${N8N_BASE_IMAGE:-n8nio/n8n:2.40.0}
+    environment:
+      N8N_PROXY_HOPS: "1"
+    volumes:
+      - n8n_demo_button_data:/home/node/.n8n
+    restart: unless-stopped
+
+  switchyard-manager:
+    build: ./switchyard-manager
+    volumes:
+      - ./configs:/configs:ro
+      - switchyard_logs:/data
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ALLOWED_ORIGINS: http://localhost:5688,http://127.0.0.1:5688
+    restart: unless-stopped
+
+  guardrails-manager:
+    build: ./guardrails-manager
+    volumes:
+      - ./guardrails-configs:/guardrails-configs:ro
+    environment:
+      ALLOWED_ORIGINS: http://localhost:5688,http://127.0.0.1:5688
+    restart: unless-stopped
+
+volumes:
+  n8n_demo_button_data:
+    external: true
+  switchyard_logs:

@@ -1,0 +1,9 @@
+# Example Colang 2 input rail backed by the running Switchyard OpenAI route.
+colang_version: '2.x'
+models:
+  - type: main
+    engine: openai
+    model: switchyard/openai-mini
+    parameters:
+      base_url: http://switchyard-manager:4000/v1
+      api_key: LOCAL_DEMO

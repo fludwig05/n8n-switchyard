@@ -1,0 +1,74 @@
+# The project name fixes the container, network and volume names (n8n-switchyard-n8n-1, n8n-switchyard_default, ...)
+# that the documentation uses, whatever the folder is called.
+name: n8n-switchyard
+
+services:
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:5687:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - n8n
+      - switchyard-manager
+    restart: unless-stopped
+
+  n8n:
+    build:
+      context: .
+      args:
+        N8N_BASE_IMAGE: ${N8N_BASE_IMAGE:-n8nio/n8n:2.40.0}
+    environment:
+      N8N_PROXY_HOPS: "1"
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-http://localhost:5687/}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: unless-stopped
+
+  switchyard-manager:
+    build: ./switchyard-manager
+    volumes:
+      - ${SWITCHYARD_CONFIGS_DIR:-./configs}:/configs:ro
+      - switchyard_logs:/data
+      - ${SWITCHYARD_PRICING_DIR:-./pricing}:/pricing:ro
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LOCAL_DECISION_API_KEY: ${LOCAL_DECISION_API_KEY:-local}
+      SWITCHYARD_PRICE_LOOKUP: ${SWITCHYARD_PRICE_LOOKUP:-on}
+      ALLOWED_ORIGINS: http://localhost:5687,http://127.0.0.1:5687
+    restart: unless-stopped
+
+  # Local decision model for configs that use a `system_one` decision client, e.g. configs/switchyard.toml
+  # (endpoint http://decision-model:8000/v1/systemone). Needs an NVIDIA GPU and about 22 GiB of GPU memory.
+  # Not started by default:  docker compose --profile decision up -d
+  decision-model:
+    profiles: ["decision"]
+    build: ./decision-model
+    environment:
+      DECISION_API_KEY: ${LOCAL_DECISION_API_KEY:-local}
+      DECISION_MODEL_REVISION: ${DECISION_MODEL_REVISION:-df99bf4ca4418bc6908ee68e9b7479af1f3b8800}
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - decision_models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 900s
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
+  switchyard_logs:
+  decision_models:

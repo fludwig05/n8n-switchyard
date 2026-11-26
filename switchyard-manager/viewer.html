@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchyard decisions</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8; --panel: #ffffff; --line: #e2e5ea; --text: #1b1f27; --muted: #6a7384;
+    --accent: #2f6bff; --accent-soft: rgba(47,107,255,.12); --ok: #1a9d5a; --err: #d63a3a; --warn: #c98a00;
+    --row-hover: rgba(47,107,255,.06); --shadow: 0 1px 2px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11141a; --panel: #181c24; --line: #2a303b; --text: #e6e9ef; --muted: #8b94a6;
+      --accent: #6b95ff; --accent-soft: rgba(107,149,255,.16); --ok: #3ec582; --err: #ff6b6b; --warn: #e6b341;
+      --row-hover: rgba(107,149,255,.08); --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button.danger { color: var(--err); }
+  button.danger:hover:not(:disabled) { border-color: var(--err); }
+  button:disabled { opacity: .45; cursor: default; }
+  input[type=search], select {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px;
+  }
+  input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .muted { color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+
+  header.top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header.top h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  header.top h1 span { color: var(--muted); font-weight: 500; }
+  .spacer { flex: 1; }
+  .exp { display: inline-flex; align-items: center; gap: 6px; }
+  .exp select { max-width: 280px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; flex: none; }
+  .pill.running .dot { background: var(--ok); }
+  .pill.down .dot { background: var(--err); }
+  .live { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+  .live.on .dot { background: var(--ok); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 16px; }
+  .filters input[type=search] { width: min(360px, 100%); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+  .seg button { border: 0; border-radius: 0; background: transparent; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chips .label { color: var(--muted); font-size: 12px; margin-right: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12.5px;
+    border: 1px solid var(--line); background: var(--panel); cursor: pointer; user-select: none; max-width: 280px;
+  }
+  .chip span.t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.on { border-color: var(--accent); background: var(--accent-soft); }
+  .chip small { color: var(--muted); }
+
+  .summary { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 16px 10px; align-items: stretch; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; box-shadow: var(--shadow); min-width: 110px; }
+  .card .k { color: var(--muted); font-size: 12px; }
+  .card .v { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .card .s { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .card.share { flex: 1; min-width: 280px; }
+  .notices { padding: 0 16px 10px; display: grid; gap: 4px; }
+  .notice { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; color: var(--muted); }
+  .notice .icon { flex: none; width: 16px; text-align: center; }
+  .notice.warn { color: var(--warn); }
+  .notice.local .icon { color: var(--ok); }
+  .notice b { color: var(--text); font-weight: 600; }
+  .tag { display: inline-block; padding: 0 7px; margin-right: 4px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--ok); border: 1px solid currentColor; }
+  .share .barline { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 8px 0 6px; background: var(--line); }
+  .share .barline i { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; }
+  .legend .item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+  .bar .sel { font-weight: 600; color: var(--accent); }
+
+  main { flex: 1; min-height: 0; display: flex; }
+  .tablewrap { flex: 1; min-width: 0; overflow: auto; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  thead th {
+    position: sticky; top: 0; z-index: 1; background: var(--panel); text-align: left; font-weight: 600; font-size: 12.5px;
+    color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; user-select: none;
+  }
+  thead th.sort { cursor: pointer; }
+  thead th.sort:hover { color: var(--text); }
+  thead th .arrow { margin-left: 4px; color: var(--accent); }
+  tbody td { padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: middle; }
+  td.prompt { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr { cursor: pointer; background: var(--bg); }
+  tbody tr:hover { background: var(--row-hover); }
+  tbody tr.selected { background: var(--accent-soft); }
+  tbody tr.current td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  tbody tr.fresh { animation: fresh 2.2s ease-out; }
+  @keyframes fresh { from { background: var(--accent-soft); } }
+  .badge { display: inline-block; min-width: 38px; text-align: center; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
+  .badge.ok { color: var(--ok); } .badge.err { color: var(--err); }
+  .model { display: inline-flex; align-items: center; gap: 7px; }
+  .model .dot { width: 9px; height: 9px; }
+  .rtype { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .empty { padding: 48px 16px; text-align: center; color: var(--muted); }
+  .more { display: block; margin: 12px auto; }
+
+  aside#detail { width: 440px; max-width: 45vw; overflow: auto; background: var(--panel); border-left: 1px solid var(--line); padding: 14px 16px; }
+  aside#detail[hidden] { display: none; }
+  aside h2 { font-size: 14px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  aside h3 { font-size: 12px; margin: 16px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; }
+  aside h3 button { text-transform: none; letter-spacing: 0; font-size: 12px; padding: 1px 8px; }
+  dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; word-break: break-word; }
+  pre.block { margin: 0; padding: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow: auto; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: text; }
+  pre.block.error { border-color: var(--err); }
+  .spacer-sm { flex: 1; }
+  .call { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+  .call .head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
+  .call .head b { font-weight: 650; }
+  .prob { display: grid; grid-template-columns: 90px 1fr 56px; gap: 8px; align-items: center; margin: 3px 0; font-size: 12.5px; }
+  .prob .track { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .prob .fill { height: 100%; background: var(--accent); }
+  .prob.top .fill { background: var(--ok); }
+  .prob.top span:first-child { font-weight: 650; }
+  .prob span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .call h4 { margin: 10px 0 4px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .call h4 button { font-size: 12px; padding: 1px 8px; }
+  .verdict { display: inline-flex; align-items: center; gap: 6px; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 11.5px; background: var(--panel); }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 7px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: .95; }
+  input[type=checkbox] { accent-color: var(--accent); cursor: pointer; width: 15px; height: 15px; }
+  @media (max-width: 900px) { aside#detail { position: fixed; right: 0; top: 0; bottom: 0; max-width: 92vw; box-shadow: -8px 0 24px rgba(0,0,0,.25); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Switchyard <span>decisions</span></h1>
+  <span id="state" class="pill"><i class="dot"></i><span>Connecting…</span></span>
+  <span class="exp" id="expBox" hidden>
+    <label for="experiment" class="muted">Experiment</label>
+    <select id="experiment" title="Which experiment's decisions to show. The dot marks the one that records new requests."></select>
+    <button id="expNew" title="Start a new experiment. It becomes the one that records new requests.">New</button>
+    <button id="expActivate" title="Record new requests in the experiment shown here">Make active</button>
+    <button id="expRename" title="Rename this experiment">Rename</button>
+    <button id="expDelete" class="danger" title="Delete this experiment and all of its decisions">Delete experiment</button>
+  </span>
+  <span class="spacer"></span>
+  <span id="updated" class="muted"></span>
+  <label id="liveLabel" class="live" title="Refresh every 2 seconds"><input type="checkbox" id="live"><i class="dot"></i> Live</label>
+  <button id="refresh" title="Reload now">Refresh</button>
+</header>
+
+<section class="filters">
+  <input id="search" type="search" placeholder="Search prompt, reply, model, route, id…   ( / )" autocomplete="off" spellcheck="false">
+  <select id="range" title="Time range">
+    <option value="300000">Last 5 minutes</option>
+    <option value="3600000">Last hour</option>
+    <option value="86400000">Last 24 hours</option>
+    <option value="0">All time</option>
+  </select>
+  <div class="seg" id="statusSeg">
+    <button data-v="all" class="on">All</button><button data-v="ok">OK</button><button data-v="err">Errors</button>
+  </div>
+  <div class="chips" id="routeChips"></div>
+  <div class="chips" id="modelChips"></div>
+  <button id="clearFilters" hidden>Clear filters</button>
+</section>
+
+<section class="summary" id="summary"></section>
+<section class="notices" id="notices"></section>
+
+<div class="bar">
+  <span id="count" class="muted"></span>
+  <span id="selInfo" class="sel"></span>
+  <span class="spacer-sm"></span>
+  <button id="clearSel" hidden>Clear selection</button>
+  <button id="copyJson">Copy JSON</button>
+  <button id="saveJson">Download JSON</button>
+  <button id="saveCsv">Download CSV</button>
+  <button id="delete" class="danger" title="Remove from the log">Delete</button>
+</div>
+
+<main>
+  <div class="tablewrap" id="tableWrap">
+    <table>
+      <thead><tr>
+        <th style="width:32px"><input type="checkbox" id="selectAll" title="Select all shown"></th>
+        <th class="sort" data-k="time">Time</th>
+        <th class="sort" data-k="route">Route</th>
+        <th class="sort" data-k="model">Selected model</th>
+        <th class="sort" data-k="verdict" title="What the decision model answered, and how sure it was">Decision</th>
+        <th class="sort" data-k="status">Status</th>
+        <th class="sort num" data-k="latency">Latency</th>
+        <th class="sort num" data-k="tokens">Tokens</th>
+        <th class="sort num" data-k="cost" title="Estimated from token usage and the price table; see pricing/prices.json">Est. cost</th>
+        <th>Prompt</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="empty" hidden></div>
+    <button id="more" class="more" hidden></button>
+  </div>
+  <aside id="detail" hidden></aside>
+</main>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+'use strict';
+const PAGE = 300;
+const store = {
+  get(key, fallback) { try { const v = localStorage.getItem('sy.' + key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+  set(key, value) { try { localStorage.setItem('sy.' + key, JSON.stringify(value)); } catch (e) { /* storage may be blocked */ } },
+};
+const $ = (id) => document.getElementById(id);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'class') el.className = v; else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null) el.append(kid);
+  return el;
+}
+
+let all = [];              // every entry, newest first, as the manager returned them
+let known = new Set();     // ids already seen, to flash new rows
+let firstLoad = true;
+let view = [];             // filtered and sorted entries
+let shown = PAGE;
+let cur = null;            // id of the entry open in the detail pane
+let anchor = null;         // id used as the start of a shift-click range
+const sel = new Set();     // ids of selected entries
+const filters = { q: '', range: store.get('range', '3600000'), status: 'all', routes: new Set(), models: new Set() };
+let sort = store.get('sort', { k: 'time', dir: -1 });
+let timer = null;
+// Experiments keep their decisions apart. `viewing` is the experiment chosen here; null follows the active one,
+// which is the one that records new requests. `shownExperiment` is the experiment the loaded decisions belong to.
+let experiments = { active: 'default', experiments: [] };
+let viewing = store.get('experiment', null);
+let shownExperiment = null;
+let pricing = { models: {} };   // the manager's price table: { currency, per_tokens, reference_model, models: { id: { input, output } } }
+let lastSig = '';
+
+const idOf = (e) => e.outcome_id || e.time;
+const when = (e) => Date.parse(e.time) || 0;
+const tokensOf = (e) => (e.usage && e.usage.total_tokens) || 0;
+const modelOf = (e) => e.selected_model || '—';
+const isErr = (e) => e.status === 0 || e.status >= 400;
+function hue(name) { let n = 7; for (const c of name) n = (n * 31 + c.charCodeAt(0)) >>> 0; return n % 360; }
+function color(name) { return name === '—' ? 'var(--muted)' : 'hsl(' + hue(name) + ' 62% 52%)'; }
+function shortModel(name) { return name.replace(/^nvidia\//, ''); }
+function fmtMs(ms) { return ms == null ? '–' : ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(ms < 10000 ? 2 : 1) + ' s'; }
+function fmtTime(e, full) {
+  const d = new Date(e.time);
+  if (isNaN(d)) return e.time || '–';
+  const time = d.toLocaleTimeString([], { hour12: false });
+  if (full) return d.toLocaleString([], { hour12: false });
+  return d.toDateString() === new Date().toDateString() ? time : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + time;
+}
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+// ---------- data ----------
+const expOf = (id) => experiments.experiments.find((x) => x.id === id);
+const expName = (id) => (expOf(id) || { name: id || 'Default' }).name;
+// A query-string part naming the experiment the loaded decisions belong to; the manager reads its active one without it.
+const expParam = () => (shownExperiment ? '&experiment=' + encodeURIComponent(shownExperiment) : '');
+async function load() {
+  try {
+    const listed = await fetch('experiments', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (listed) experiments = listed;  // an older manager has no experiments; everything is then the one log
+    if (viewing && !expOf(viewing)) { viewing = null; store.set('experiment', null); }  // deleted elsewhere
+    const [d, s] = await Promise.all([
+      fetch('decisions?limit=2000' + (viewing ? '&experiment=' + encodeURIComponent(viewing) : ''), { cache: 'no-store' })
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('status', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+    ]);
+    if ((d.experiment || null) !== shownExperiment) {  // another experiment: nothing carries over
+      shownExperiment = d.experiment || null;
+      sel.clear(); cur = null; anchor = null; known.clear(); shown = PAGE; firstLoad = true; lastSig = '';
+    }
+    all = d.decisions || [];
+    const seen = new Set();
+    for (const e of all) { if (e.selected_model) seen.add(e.selected_model); for (const x of e.decision || []) if (x.model) seen.add(x.model); }
+    const p = await fetch('pricing?models=' + encodeURIComponent([...seen].slice(0, 100).join(',')), { cache: 'no-store' })
+      .then((r) => r.json()).catch(() => null);
+    if (p) pricing = p;
+    setState(s ? (s.running ? 'running' : 'stopped') : 'running', s && s.config);
+    $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour12: false });
+  } catch (e) {
+    setState('down');
+    return;
+  }
+  const sig = shownExperiment + ':' + all.length + ':' + (all[0] ? idOf(all[0]) : '') + ':' + $('state').textContent + ':' +
+    JSON.stringify(pricing) + JSON.stringify(experiments);
+  // Entries are only ever appended, so an unchanged signature means nothing to redraw. A text selection is
+  // left alone too, so that copying from the table is not interrupted by the next refresh.
+  const selecting = !getSelection().isCollapsed;
+  if (sig === lastSig || (selecting && !firstLoad)) return;
+  lastSig = sig;
+  render();
+  firstLoad = false;
+}
+function setState(kind, config) {
+  const pill = $('state');
+  pill.className = 'pill ' + (kind === 'running' ? 'running' : kind === 'down' ? 'down' : '');
+  pill.lastChild.textContent = kind === 'running' ? 'Running · ' + config : kind === 'stopped' ? 'Stopped' : 'Manager unreachable';
+}
+
+// ---------- filtering ----------
+function matches(e, now) {
+  const span = Number(filters.range);  // 0 means all time
+  if (span && now - when(e) > span) return false;
+  if (filters.status === 'ok' && isErr(e)) return false;
+  if (filters.status === 'err' && !isErr(e)) return false;
+  if (filters.routes.size && !filters.routes.has(e.route_id)) return false;
+  if (filters.models.size && !filters.models.has(modelOf(e))) return false;
+  if (filters.q) {
+    const hay = [e.prompt, e.reply, e.error, e.selected_model, e.route_id, e.route_type, e.config, e.outcome_id, e.status, verdictText(e)].join('\n').toLowerCase();
+    if (!filters.q.split(/\s+/).every((word) => hay.includes(word))) return false;
+  }
+  return true;
+}
+// ---------- cost estimates ----------
+// Costs are worked out here from each entry's token usage and the current price table, so editing the
+// table re-prices the whole history. They are estimates. A price comes from, in this order: the user's
+// price file; "local" ($0) when the request ran on this machine or a private network; the OpenRouter
+// catalog, matched by model name. A model without any of these has no cost.
+function priceFor(model, local) {
+  const p = (pricing.models || {})[model];
+  if (p && p.source === 'file') return { ...p, kind: 'file' };
+  if (local) return { input: 0, output: 0, kind: 'local', reason: local };
+  return p ? { ...p, kind: 'catalog' } : null;
+}
+function tokenCost(price, input, output) {
+  if (!price) return null;
+  const per = Number(pricing.per_tokens) > 0 ? Number(pricing.per_tokens) : 1e6;
+  return ((input || 0) * (Number(price.input) || 0) + (output || 0) * (Number(price.output) || 0)) / per;
+}
+function costOf(e) {
+  const u = e.usage;
+  if (!u || u.prompt_tokens == null) return null;
+  const price = priceFor(modelOf(e), e.local);
+  const answer = tokenCost(price, u.prompt_tokens, u.completion_tokens);
+  if (answer == null) return null;
+  let decision = 0;
+  const decisions = [];   // { model, price } of each decision model call that reported tokens
+  for (const d of e.decision || []) {
+    if (!d.tokens) continue;
+    const dp = priceFor(d.model, d.local), c = tokenCost(dp, d.tokens.input_tokens, d.tokens.output_tokens);
+    decisions.push({ model: d.model, price: dp });
+    decision += c || 0;   // an unpriced decision model counts as free, and is reported in the notices
+  }
+  // What the same answer would have cost on the reference (expensive) and the cheap model. Neither needs a
+  // decision model, so the decision model is left out of both.
+  const ref = tokenCost(pricing.reference_model ? priceFor(pricing.reference_model, null) : null, u.prompt_tokens, u.completion_tokens);
+  const cheap = tokenCost(pricing.cheap_model ? priceFor(pricing.cheap_model, null) : null, u.prompt_tokens, u.completion_tokens);
+  return { answer, decision, total: answer + decision, ref, cheap, price, decisions };
+}
+function fmtCost(v) {
+  if (v == null) return '–';
+  const sign = v < 0 ? '−' : '', a = Math.abs(v), currency = pricing.currency || 'USD';
+  const sym = currency === 'USD' ? '$' : currency + ' ';
+  if (a === 0) return sym + '0';
+  if (a < 0.000001) return sign + '<' + sym + '0.000001';
+  return sign + sym + a.toFixed(a >= 1 ? 2 : a >= 0.01 ? 4 : 6);
+}
+function priceSource(price) {
+  if (!price) return 'no price';
+  if (price.kind === 'local') return 'local (' + price.reason + '): $0, hardware and electricity not included';
+  if (price.kind === 'file') return 'your price file';
+  return 'OpenRouter ' + price.matched + (price.match !== 'exact' ? ' (' + price.match + ' name match)' : '');
+}
+function whyNoCost(e) {
+  if (!e.usage) return e.stream ? 'No token usage was reported for this streamed answer' : 'No token usage recorded';
+  return 'No price for ' + modelOf(e) + '. Add it to pricing/prices.json.';
+}
+function costCell(e) {
+  const c = costOf(e);
+  if (!c) return h('span', { class: 'muted', title: whyNoCost(e), text: '–' });
+  const split = c.decision ? '; answer ' + fmtCost(c.answer) + ' + decision model ' + fmtCost(c.decision) : '';
+  const tip = 'Price: ' + priceSource(c.price) + split;
+  if (c.price.kind === 'local') return h('span', { title: tip }, h('span', { class: 'tag', text: 'local' }), '$0');
+  return h('span', { title: tip, text: (c.price.match === 'approximate' ? '≈ ' : '') + fmtCost(c.total) });
+}
+function withCost(e) {
+  const c = costOf(e);
+  if (!c) return e;
+  const estimate = { currency: pricing.currency || 'USD', answer: c.answer, decision_model: c.decision, total: c.total, price_source: priceSource(c.price) };
+  if (c.ref != null) { estimate.reference_model = pricing.reference_model; estimate.reference_total = c.ref; }
+  return { ...e, estimated_cost: estimate };
+}
+// Things worth knowing about how the numbers were produced; shown under the summary cards.
+// The experiment picker and its buttons. The list is left alone while the dropdown has focus, so it does not close under the user.
+function renderExperiments() {
+  const box = $('expBox'), select = $('experiment');
+  box.hidden = !experiments.experiments.length;
+  if (box.hidden) return;
+  const id = shownExperiment || experiments.active, item = expOf(id);
+  if (document.activeElement !== select) {
+    select.replaceChildren(...experiments.experiments.map((x) =>
+      h('option', { value: x.id, title: x.description || '', text: (x.active ? '● ' : '') + x.name + '  (' + x.count + ')' })));
+    select.value = id;
+  }
+  $('expActivate').hidden = id === experiments.active;
+  $('expRename').hidden = $('expDelete').hidden = !item || item.id === 'default';
+}
+function renderNotices() {
+  const notes = [], names = (set) => [...set].map(shortModel).join(', ');
+  const shownId = shownExperiment || experiments.active, shownItem = expOf(shownId);
+  if (shownId !== experiments.active) notes.push(['warn', '!', 'Showing the experiment **' + expName(shownId) + '**. New requests are recorded in **' + expName(experiments.active) + '**.']);
+  if (shownItem && shownItem.description) notes.push(['', 'i', '**' + shownItem.name + '**: ' + shownItem.description]);
+  const local = new Set(), approx = new Map(), unpriced = new Map(), noUsage = { n: 0 }, catalogUsed = { n: 0 };
+  let localRequests = 0;
+  for (const e of view) {
+    const c = costOf(e);
+    const usable = e.usage && e.usage.prompt_tokens != null;
+    if (!usable && e.stream && e.status === 200) noUsage.n++;
+    if (usable && !c) unpriced.set(modelOf(e), (unpriced.get(modelOf(e)) || 0) + 1);
+    if (!c) continue;
+    let isLocal = false;
+    for (const item of [{ model: modelOf(e), price: c.price }, ...c.decisions]) {
+      if (!item.price) { unpriced.set(item.model, (unpriced.get(item.model) || 0) + 1); continue; }
+      if (item.price.kind === 'local') { local.add(item.model); isLocal = true; }
+      if (item.price.kind === 'catalog') { catalogUsed.n++; if (item.price.match === 'approximate') approx.set(item.model, item.price.matched); }
+    }
+    if (isLocal) localRequests++;
+  }
+  if (local.size) notes.push(['local', '⌂', 'Local models: **' + names(local) + '** ran on this machine or a private network (' + localRequests +
+    ' request' + (localRequests === 1 ? '' : 's') + '). They count as **$0**; hardware and electricity are not included.']);
+  for (const [model, matched] of approx) notes.push(['warn', '≈', 'The price of **' + model + '** is matched approximately to ' + matched + '. Check it, or pin the real price in pricing/prices.json.']);
+  for (const [model, n] of unpriced) notes.push(['warn', '!', '**' + model + '** has no price (' + n + ' request' + (n === 1 ? '' : 's') + ' not costed). Add it to pricing/prices.json.']);
+  if (noUsage.n) notes.push(['', 'i', noUsage.n + ' streamed answer' + (noUsage.n === 1 ? '' : 's') + ' reported no token usage, so there is no cost for them.']);
+  const lookup = pricing.lookup || {};
+  if (pricing.error) notes.push(['warn', '!', 'Price file problem: ' + pricing.error]);
+  if (lookup.enabled === false) notes.push(['', 'i', 'Live price lookup is turned off; only pricing/prices.json is used.']);
+  else if (lookup.error) notes.push(['warn', '!', 'Price lookup failed (' + lookup.error + ').' + (lookup.count ? ' Using prices from ' + new Date(lookup.fetched).toLocaleString([], { hour12: false }) + '.' : ' No prices are available.')]);
+  else if (catalogUsed.n && lookup.fetched) notes.push(['', 'i', 'Prices from the OpenRouter catalog, fetched ' + new Date(lookup.fetched).toLocaleString([], { hour12: false }) + '. These are list prices of a paid provider, not necessarily what you pay.']);
+  $('notices').replaceChildren(...notes.map(([kind, icon, text]) =>
+    h('div', { class: 'notice ' + kind }, h('span', { class: 'icon', text: icon }),
+      h('span', {}, text.split('**').map((part, i) => (i % 2 ? h('b', { text: part }) : part))))));
+}
+
+function verdict(e) {
+  const d = e.decision && e.decision[0];
+  if (!d) return null;
+  if (d.error || d.choice == null) return { label: d.error ? 'failed' : 'no answer', p: null, bad: true };
+  const p = d.probabilities && typeof d.probabilities[d.choice] === 'number' ? d.probabilities[d.choice] : null;
+  return { label: String(d.choice), p, bad: false };
+}
+function verdictText(e) { const v = verdict(e); return v ? v.label + (v.p != null ? ' ' + (v.p * 100).toFixed(1) + '%' : '') : ''; }
+function verdictCell(e) {
+  const v = verdict(e);
+  if (!v) return h('span', { class: 'muted', text: '–' });
+  return h('span', { class: 'verdict', title: 'Decision model: ' + verdictText(e) },
+    h('i', { class: 'dot', style: 'background:' + (v.bad ? 'var(--err)' : color(v.label)) }), verdictText(e));
+}
+const keyFns = {
+  time: when, route: (e) => e.route_id || '', model: (e) => modelOf(e), status: (e) => e.status, verdict: (e) => verdictText(e), cost: (e) => (costOf(e) ? costOf(e).total : -1),
+  latency: (e) => (e.duration_ms == null ? -1 : e.duration_ms), tokens: tokensOf,
+};
+function compute() {
+  const now = Date.now();
+  view = all.filter((e) => matches(e, now));
+  const key = keyFns[sort.k], dir = sort.dir;
+  view.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : when(a) - when(b)) * dir; });
+}
+
+// ---------- rendering ----------
+function render() {
+  compute();
+  renderExperiments();
+  renderChips();
+  renderSummary();
+  renderNotices();
+  renderRows();
+  renderBar();
+  renderDetail();
+  $('clearFilters').hidden = !(filters.q || filters.status !== 'all' || filters.routes.size || filters.models.size);
+}
+
+function chipSet(box, label, counts, active, onToggle) {
+  box.replaceChildren();
+  if (counts.size < 2 && !active.size) return;
+  box.append(h('span', { class: 'label', text: label }));
+  for (const [name, n] of [...counts].sort((a, b) => b[1] - a[1])) {
+    const text = label === 'Model' ? shortModel(name) : name;
+    box.append(h('span', { class: 'chip' + (active.has(name) ? ' on' : ''), title: name, onclick: () => onToggle(name) },
+      label === 'Model' ? h('i', { class: 'dot', style: 'background:' + color(name) }) : null,
+      h('span', { class: 't', text }), h('small', { text: String(n) })));
+  }
+}
+function toggle(set, value) { set.has(value) ? set.delete(value) : set.add(value); render(); }
+function renderChips() {
+  const span = Number(filters.range);
+  const inRange = all.filter((e) => !span || Date.now() - when(e) <= span);
+  const routes = new Map(), models = new Map();
+  for (const e of inRange) {
+    routes.set(e.route_id, (routes.get(e.route_id) || 0) + 1);
+    models.set(modelOf(e), (models.get(modelOf(e)) || 0) + 1);
+  }
+  for (const r of filters.routes) if (!routes.has(r)) routes.set(r, 0);
+  for (const m of filters.models) if (!models.has(m)) models.set(m, 0);
+  chipSet($('routeChips'), 'Route', routes, filters.routes, (n) => toggle(filters.routes, n));
+  chipSet($('modelChips'), 'Model', models, filters.models, (n) => toggle(filters.models, n));
+}
+function percentile(sorted, p) { return sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] : null; }
+function renderSummary() {
+  const box = $('summary');
+  const lat = view.map((e) => e.duration_ms).filter((n) => typeof n === 'number').sort((a, b) => a - b);
+  const errors = view.filter(isErr).length;
+  const tokens = view.reduce((n, e) => n + tokensOf(e), 0);
+  const priced = view.map(costOf).filter(Boolean);
+  const spent = priced.reduce((n, c) => n + c.total, 0);
+  const comparable = priced.filter((c) => c.ref != null);
+  const wouldHave = comparable.reduce((n, c) => n + c.ref, 0), actual = comparable.reduce((n, c) => n + c.total, 0);
+  const saved = wouldHave - actual;
+  // The same requests all on the cheap model: only the ones with a cheap price are counted.
+  const cheapPriced = comparable.filter((c) => c.cheap != null);
+  const onCheap = cheapPriced.reduce((n, c) => n + c.cheap, 0);
+  const localCount = priced.filter((c) => c.price.kind === 'local').length;
+  const costNote = pricing.error ? 'price file error' : priced.length + ' of ' + view.length + ' priced' + (localCount ? ' · ' + localCount + ' local' : '');
+  const cards = [
+    ['Requests', view.length], ['Errors', errors],
+    ['Median latency', fmtMs(percentile(lat, 0.5))], ['p95 latency', fmtMs(percentile(lat, 0.95))],
+    ['Tokens', tokens ? tokens.toLocaleString() : '–'],
+    ['Est. cost', priced.length ? fmtCost(spent) : '–', costNote, pricing.error || pricing.note],
+    ...(pricing.reference_model && comparable.length && wouldHave > 0 ? [[
+      'Routing saved', fmtCost(saved), Math.round((saved / wouldHave) * 100) + '% vs. always ' + shortModel(pricing.reference_model),
+      'Estimated: what these requests would have cost on ' + pricing.reference_model + ' (' + fmtCost(wouldHave) + ') minus what they cost, including the decision model.']] : []),
+    ...(pricing.reference_model && comparable.length && wouldHave > 0 ? [[
+      'All on expensive', fmtCost(wouldHave), shortModel(pricing.reference_model),
+      'Estimated: the same requests run only on the reference (expensive) model. No decision model is needed, so none is counted.']] : []),
+    ...(pricing.cheap_model && cheapPriced.length ? [[
+      'All on cheap', fmtCost(onCheap), shortModel(pricing.cheap_model) + (cheapPriced.length < comparable.length ? ' · ' + cheapPriced.length + ' of ' + comparable.length + ' priced' : ''),
+      'Estimated: the same requests run only on the cheap model (' + pricing.cheap_model + '). No decision model is needed, so none is counted.']] : []),
+  ].map(([k, v, sub, tip]) => h('div', { class: 'card', title: tip || '' }, h('div', { class: 'k', text: k }), h('div', { class: 'v', text: String(v) }),
+    sub ? h('div', { class: 's', text: sub }) : null));
+  const counts = new Map();
+  for (const e of view) counts.set(modelOf(e), (counts.get(modelOf(e)) || 0) + 1);
+  const share = h('div', { class: 'card share' }, h('div', { class: 'k', text: 'Where requests went' }));
+  if (!view.length) share.append(h('div', { class: 'muted', text: 'No requests in this view' }));
+  else {
+    const line = h('div', { class: 'barline' }), legend = h('div', { class: 'legend' });
+    for (const [name, n] of [...counts].sort((a, b) => b[1] - a[1])) {
+      const pct = Math.round((n / view.length) * 100);
+      line.append(h('i', { style: 'width:' + (n / view.length) * 100 + '%;background:' + color(name), title: name + ': ' + n }));
+      legend.append(h('span', { class: 'item', title: 'Filter to ' + name, onclick: () => toggle(filters.models, name) },
+        h('i', { class: 'dot', style: 'background:' + color(name) }), shortModel(name) + ' · ' + n + ' (' + pct + '%)'));
+    }
+    share.append(line, legend);
+  }
+  box.replaceChildren(...cards, share);
+}
+
+function renderRows() {
+  const body = $('rows');
+  const list = view.slice(0, shown);
+  const rows = list.map((e, i) => {
+    const id = idOf(e), err = isErr(e);
+    const tr = h('tr', { 'data-id': id, class: (sel.has(id) ? 'selected ' : '') + (id === cur ? 'current ' : '') + (!firstLoad && !known.has(id) ? 'fresh' : '') },
+      h('td', {}, h('input', { type: 'checkbox', checked: sel.has(id), 'aria-label': 'Select row', onclick: (ev) => { ev.stopPropagation(); pick(id, ev.shiftKey ? 'range' : 'toggle'); } })),
+      h('td', { class: 'mono', title: fmtTime(e, true), text: fmtTime(e) }),
+      h('td', {}, e.route_id || '–', h('span', { class: 'rtype', text: e.route_type || '' })),
+      h('td', {}, h('span', { class: 'model', title: modelOf(e) }, h('i', { class: 'dot', style: 'background:' + color(modelOf(e)) }), shortModel(modelOf(e)))),
+      h('td', {}, verdictCell(e)),
+      h('td', {}, h('span', { class: 'badge ' + (err ? 'err' : 'ok'), text: e.status === 0 ? 'fail' : String(e.status) })),
+      h('td', { class: 'num', text: fmtMs(e.duration_ms) }),
+      h('td', { class: 'num', text: tokensOf(e) ? tokensOf(e).toLocaleString() : '–' }),
+      h('td', { class: 'num' }, costCell(e)),
+      h('td', { class: 'prompt', title: e.prompt || '', text: e.prompt || (e.prompt === undefined ? '(not recorded)' : '') }));
+    tr.addEventListener('click', (ev) => {
+      if (!getSelection().isCollapsed) return; // the user is selecting text, not picking a row
+      if (ev.shiftKey) pick(id, 'range'); else if (ev.metaKey || ev.ctrlKey) pick(id, 'toggle'); else focus(id);
+    });
+    return tr;
+  });
+  body.replaceChildren(...rows);
+  all.forEach((e) => known.add(idOf(e)));
+  const empty = $('empty');
+  empty.hidden = view.length > 0;
+  if (!view.length) empty.textContent = all.length ? 'No decisions match these filters.'
+    : experiments.experiments.length ? 'No decisions in "' + expName(shownExperiment || experiments.active) + '" yet.' + ((shownExperiment || experiments.active) === experiments.active ? ' Send a request through Switchyard and it appears here.' : '')
+    : 'No routed requests yet. Send a request through Switchyard and it appears here.';
+  const more = $('more');
+  more.hidden = view.length <= shown;
+  more.textContent = 'Show ' + Math.min(PAGE, view.length - shown) + ' more (' + (view.length - shown) + ' hidden)';
+  $('selectAll').checked = list.length > 0 && list.every((e) => sel.has(idOf(e)));
+  document.querySelectorAll('thead th.sort').forEach((th) => {
+    th.querySelector('.arrow')?.remove();
+    if (th.dataset.k === sort.k) th.append(h('span', { class: 'arrow', text: sort.dir < 0 ? '▾' : '▴' }));
+  });
+}
+
+function renderBar() {
+  $('count').textContent = view.length === all.length ? view.length + ' decisions' : view.length + ' of ' + all.length + ' decisions';
+  const n = [...sel].filter((id) => all.some((e) => idOf(e) === id)).length;
+  $('selInfo').textContent = n ? n + ' selected' : '';
+  $('clearSel').hidden = !n;
+  for (const id of ['copyJson', 'saveJson', 'saveCsv', 'delete']) $(id).disabled = !view.length && !n;
+  $('delete').textContent = n ? 'Delete selected' : 'Delete shown';
+  $('copyJson').textContent = n ? 'Copy selected' : 'Copy shown';
+  $('saveJson').textContent = n ? 'Selected as JSON' : 'Shown as JSON';
+  $('saveCsv').textContent = n ? 'Selected as CSV' : 'Shown as CSV';
+}
+
+function field(label, value, mono) {
+  return [h('dt', { text: label }), h('dd', { class: mono ? 'mono' : '', text: value == null || value === '' ? '–' : String(value) })];
+}
+function section(title, text, error) {
+  if (!text) return null;
+  return [h('h3', {}, title, h('button', { onclick: () => copy(text, title + ' copied') }, 'Copy')),
+    h('pre', { class: 'block' + (error ? ' error' : ''), text })];
+}
+const callData = new Map(), callPending = new Set();
+function ensureCalls(e) {
+  const id = idOf(e);
+  if (callData.has(id) || callPending.has(id)) return;
+  callPending.add(id);
+  fetch('decision-calls?id=' + encodeURIComponent(e.outcome_id || '') + expParam(), { cache: 'no-store' })
+    .then((r) => r.json()).then((d) => callData.set(id, d.calls || [])).catch(() => callData.set(id, null))
+    .finally(() => { callPending.delete(id); if (cur === id) renderDetail(); });
+}
+function probabilityRows(response) {
+  const rows = [];
+  const answers = response && typeof response === 'object' ? response.answers : null;
+  for (const [question, answer] of Object.entries(answers || {})) {
+    if (!answer || typeof answer.probabilities !== 'object') continue;
+    for (const [choice, p] of Object.entries(answer.probabilities).sort((a, b) => b[1] - a[1])) {
+      const top = choice === answer.choice;
+      rows.push(h('div', { class: 'prob' + (top ? ' top' : ''), title: 'question: ' + question },
+        h('span', { text: choice }), h('div', { class: 'track' }, h('div', { class: 'fill', style: 'width:' + Math.max(0, Math.min(1, p)) * 100 + '%' })),
+        h('span', { text: (p * 100).toFixed(1) + '%' })));
+    }
+  }
+  return rows;
+}
+function jsonBlock(title, value, error) {
+  const text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+  return [h('h4', {}, title, h('button', { onclick: () => copy(text, title + ' copied') }, 'Copy')),
+    h('pre', { class: 'block' + (error ? ' error' : ''), text })];
+}
+function callsSection(e) {
+  if (!e.has_calls) {
+    if (!e.route_type || ['passthrough', 'noop'].includes(e.route_type)) return [];
+    return [h('h3', { text: 'Decision model' }), h('div', { class: 'muted', text: 'No decision model call was recorded for this request. It may predate call logging, or the config has no decision client that the manager can relay.' })];
+  }
+  ensureCalls(e);
+  const calls = callData.get(idOf(e));
+  const out = [h('h3', { text: 'Decision model' })];
+  if (calls === undefined) return out.concat(h('div', { class: 'muted', text: 'Loading…' }));
+  if (calls === null) return out.concat(h('div', { class: 'muted', text: 'Could not load the decision model call.' }));
+  calls.forEach((call, i) => {
+    const failed = call.error || call.status === 0 || call.status >= 400;
+    out.push(h('div', { class: 'call' },
+      h('div', { class: 'head' }, h('b', { text: calls.length > 1 ? 'Call ' + (i + 1) : 'Call' }), h('span', { text: call.client || '' }),
+        h('span', { class: 'badge ' + (failed ? 'err' : 'ok'), text: call.status === 0 ? 'fail' : String(call.status) }),
+        h('span', { class: 'muted', text: fmtMs(call.duration_ms) }),
+        h('span', { class: 'muted mono', text: call.endpoint || '' })),
+      ...probabilityRows(call.response),
+      ...(call.error ? jsonBlock('Error', call.error, true) : []),
+      ...jsonBlock('Input sent to the decision model', call.request),
+      ...(call.response != null ? jsonBlock('Output from the decision model', call.response) : [])));
+  });
+  return out;
+}
+function renderDetail() {
+  const pane = $('detail');
+  const e = all.find((x) => idOf(x) === cur);
+  pane.hidden = !e;
+  if (!e) { pane.replaceChildren(); return; }
+  const u = e.usage || {};
+  pane.replaceChildren(
+    h('h2', {}, h('span', { class: 'badge ' + (isErr(e) ? 'err' : 'ok'), text: e.status === 0 ? 'fail' : String(e.status) }),
+      h('span', { text: e.route_id || 'decision' }), h('span', { class: 'spacer-sm' }),
+      h('button', { onclick: () => { cur = null; render(); }, title: 'Close (Esc)' }, '✕')),
+    h('dl', {},
+      field('Selected model', e.selected_model), field('Decision model', verdictText(e)), field('Route', (e.route_id || '') + (e.route_type ? '  (' + e.route_type + ')' : '')),
+      field('Time', fmtTime(e, true)), field('Latency', fmtMs(e.duration_ms)), field('Streamed', e.stream == null ? '' : e.stream ? 'yes' : 'no'),
+      field('Tokens', u.total_tokens ? u.prompt_tokens + ' in + ' + u.completion_tokens + ' out = ' + u.total_tokens : ''),
+      field('Est. cost', costOf(e) ? fmtCost(costOf(e).total) + (costOf(e).decision ? '  (answer ' + fmtCost(costOf(e).answer) + ' + decision ' + fmtCost(costOf(e).decision) + ')' : '') : whyNoCost(e)),
+      ...(costOf(e) ? field('Price source', priceSource(costOf(e).price)) : []),
+      ...(costOf(e) ? costOf(e).decisions.flatMap((d) => field('Decision price', d.model + ': ' + priceSource(d.price))) : []),
+      ...(costOf(e) && costOf(e).ref != null ? field('On ' + shortModel(pricing.reference_model), fmtCost(costOf(e).ref)) : []),
+      field('Config', e.config), field('Outcome id', e.outcome_id, true)),
+    ...callsSection(e),
+    ...(section('Error', e.error, true) || []), ...(section('Prompt', e.prompt) || []), ...(section('Reply', e.reply) || []),
+    h('h3', {}, 'Raw entry', h('button', { onclick: () => copy(JSON.stringify(e, null, 2), 'JSON copied') }, 'Copy')),
+    h('pre', { class: 'block', text: JSON.stringify(e, null, 2) }));
+}
+
+// ---------- selection ----------
+function focus(id) { cur = cur === id ? null : id; anchor = id; render(); }
+function pick(id, mode) {
+  if (mode === 'range' && anchor) {
+    const a = view.findIndex((e) => idOf(e) === anchor), b = view.findIndex((e) => idOf(e) === id);
+    if (a >= 0 && b >= 0) view.slice(Math.min(a, b), Math.max(a, b) + 1).forEach((e) => sel.add(idOf(e)));
+  } else {
+    sel.has(id) ? sel.delete(id) : sel.add(id);
+    anchor = id;
+  }
+  render();
+}
+function move(step) {
+  if (!view.length) return;
+  const i = view.findIndex((e) => idOf(e) === cur);
+  const next = view[Math.max(0, Math.min(view.length - 1, i < 0 ? 0 : i + step))];
+  cur = idOf(next); anchor = cur;
+  if (view.indexOf(next) >= shown) shown += PAGE;
+  render();
+  document.querySelector('tr.current')?.scrollIntoView({ block: 'nearest' });
+}
+
+// ---------- export ----------
+function target() {
+  const chosen = all.filter((e) => sel.has(idOf(e)));
+  const rows = chosen.length ? view.filter((e) => sel.has(idOf(e))).concat(chosen.filter((e) => !view.includes(e))) : view;
+  return rows;
+}
+function csvCell(v) {
+  let s = v == null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function toCsv(rows) {
+  const cols = ['time', 'experiment', 'config', 'route_id', 'route_type', 'selected_model', 'decision_choice', 'decision_probability', 'decision_ms', 'status', 'duration_ms', 'est_cost', 'prompt_tokens', 'completion_tokens', 'total_tokens', 'stream', 'prompt', 'reply', 'error', 'outcome_id'];
+  const value = (e, c) => {
+    const d = (e.decision || [])[0] || {};
+    if (c === 'experiment') return e.experiment || shownExperiment;
+    if (c === 'decision_choice') return d.choice;
+    if (c === 'decision_probability') return d.probabilities && d.choice in d.probabilities ? d.probabilities[d.choice] : '';
+    if (c === 'decision_ms') return d.duration_ms;
+    if (c === 'est_cost') { const k = costOf(e); return k ? k.total : ''; }
+    return c.endsWith('_tokens') ? (e.usage || {})[c] : e[c];
+  };
+  const line = (e) => cols.map((c) => csvCell(value(e, c))).join(',');
+  return [cols.join(','), ...rows.map(line)].join('\r\n') + '\r\n';
+}
+function download(name, type, text) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = h('a', { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function stamp() { return new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19); }
+function exportName(extension) { return 'switchyard-' + (shownExperiment ? shownExperiment + '-' : '') + 'decisions-' + stamp() + '.' + extension; }
+async function copy(text, message) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const box = h('textarea', { style: 'position:fixed;opacity:0' }); box.value = text;
+    document.body.append(box); box.select(); document.execCommand('copy'); box.remove();
+  }
+  toast(message || 'Copied');
+}
+
+// ---------- wiring ----------
+function setLive(on) {
+  store.set('live', on);
+  $('live').checked = on; $('liveLabel').classList.toggle('on', on);
+  clearInterval(timer); timer = on ? setInterval(load, 2000) : null;
+}
+$('live').addEventListener('change', (e) => setLive(e.target.checked));
+$('refresh').addEventListener('click', load);
+$('search').addEventListener('input', (e) => { filters.q = e.target.value.trim().toLowerCase(); shown = PAGE; render(); });
+$('range').value = filters.range;
+if ($('range').value !== filters.range) { filters.range = '3600000'; $('range').value = filters.range; }
+$('range').addEventListener('change', (e) => { filters.range = e.target.value; store.set('range', filters.range); shown = PAGE; render(); });
+$('statusSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  filters.status = b.dataset.v;
+  $('statusSeg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+  shown = PAGE; render();
+});
+$('clearFilters').addEventListener('click', () => {
+  filters.q = ''; filters.status = 'all'; filters.routes.clear(); filters.models.clear();
+  $('search').value = '';
+  $('statusSeg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.v === 'all'));
+  render();
+});
+document.querySelectorAll('thead th.sort').forEach((th) => th.addEventListener('click', () => {
+  sort = sort.k === th.dataset.k ? { k: sort.k, dir: -sort.dir } : { k: th.dataset.k, dir: ['route', 'model', 'verdict'].includes(th.dataset.k) ? 1 : -1 };
+  store.set('sort', sort); render();
+}));
+$('selectAll').addEventListener('change', (e) => {
+  view.slice(0, shown).forEach((x) => (e.target.checked ? sel.add(idOf(x)) : sel.delete(idOf(x)))); render();
+});
+$('clearSel').addEventListener('click', () => { sel.clear(); render(); });
+$('more').addEventListener('click', () => { shown += PAGE; render(); });
+// JSON exports carry the complete decision model input and output, which the table's list leaves out.
+async function withCalls(rows) {
+  if (!rows.some((e) => e.has_calls)) return rows.map(withCost);
+  try {
+    const d = await fetch('decisions?limit=2000&full=1' + expParam(), { cache: 'no-store' }).then((r) => r.json());
+    const byId = new Map(d.decisions.map((e) => [idOf(e), e]));
+    return rows.map((e) => withCost({ ...(byId.get(idOf(e)) || e), decision: e.decision }));
+  } catch (error) { return rows.map(withCost); }
+}
+$('copyJson').addEventListener('click', async () => { const r = await withCalls(target()); copy(JSON.stringify(r, null, 2), r.length + ' decisions copied'); });
+$('saveJson').addEventListener('click', async () => download(exportName('json'), 'application/json', JSON.stringify(await withCalls(target()), null, 2)));
+$('saveCsv').addEventListener('click', () => download(exportName('csv'), 'text/csv', toCsv(target())));
+
+// ---------- experiments ----------
+async function changeExperiments(path, body, failure) {
+  try {
+    const response = await fetch('experiments' + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.details || result.error || response.status);
+    experiments = result;
+    return result;
+  } catch (error) {
+    toast(failure + ': ' + error.message);
+    return null;
+  }
+}
+// Follow the active experiment, or show one by id. The time range opens up, because an older experiment's
+// decisions would otherwise be hidden by "Last hour".
+function showExperiment(id) {
+  viewing = id === experiments.active ? null : id;
+  store.set('experiment', viewing);
+  filters.range = '0'; $('range').value = '0'; store.set('range', '0');
+  filters.routes.clear(); filters.models.clear();
+  lastSig = '';
+  return load();
+}
+$('experiment').addEventListener('change', (e) => showExperiment(e.target.value));
+$('experiment').addEventListener('blur', renderExperiments);
+$('expNew').addEventListener('click', async () => {
+  const name = prompt('Name of the new experiment.\n\nNew requests are recorded in it until you switch to another one.');
+  if (name === null) return;
+  const result = await changeExperiments('', { name }, 'Could not create the experiment');
+  if (result) { await showExperiment(result.active); toast('Experiment "' + expName(result.active) + '" started'); }
+});
+$('expActivate').addEventListener('click', async () => {
+  const id = shownExperiment;
+  if (id && await changeExperiments('/activate', { id }, 'Could not switch')) { await showExperiment(id); toast('New requests are recorded in "' + expName(id) + '"'); }
+});
+$('expRename').addEventListener('click', async () => {
+  const id = shownExperiment, item = expOf(id);
+  if (!item) return;
+  const name = prompt('New name for this experiment', item.name);
+  if (name === null || name.trim() === item.name) return;
+  if (await changeExperiments('/rename', { id, name }, 'Could not rename')) { lastSig = ''; await load(); toast('Renamed'); }
+});
+$('expDelete').addEventListener('click', async () => {
+  const id = shownExperiment, item = expOf(id);
+  if (!item || id === 'default') return;
+  if (!confirm('Delete the experiment "' + item.name + '" and its ' + item.count + ' decision' + (item.count === 1 ? '' : 's') + '?\n\nThey are removed for good. This cannot be undone.')) return;
+  if (await changeExperiments('/delete', { id }, 'Could not delete the experiment')) { await showExperiment(experiments.active); toast('Experiment deleted'); }
+});
+$('delete').addEventListener('click', async () => {
+  const rows = target();
+  if (!rows.length) return;
+  const what = sel.size ? 'selected' : 'shown';
+  const n = rows.length;
+  if (!confirm('Delete ' + n + ' ' + what + ' decision' + (n === 1 ? '' : 's') + '?\n\nThey are removed from the log for good. This cannot be undone.')) return;
+  const ids = rows.map(idOf);
+  try {
+    const response = await fetch('decisions/delete', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids, experiment: shownExperiment || undefined }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.details || result.error || response.status);
+    ids.forEach((id) => sel.delete(id));
+    if (ids.includes(cur)) cur = null;
+    getSelection().removeAllRanges();
+    lastSig = '';
+    await load();
+    toast(result.deleted + ' decision' + (result.deleted === 1 ? '' : 's') + ' deleted');
+  } catch (error) {
+    toast('Could not delete: ' + error.message);
+  }
+});
+document.addEventListener('keydown', (e) => {
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox';
+  if (e.key === '/' && !typing) { e.preventDefault(); $('search').focus(); return; }
+  if (e.key === 'Escape') {
+    if (typing) document.activeElement.blur(); else if (cur) { cur = null; render(); } else if (sel.size) { sel.clear(); render(); }
+    return;
+  }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); move(1); }
+  else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); move(-1); }
+  else if (e.key === ' ' && cur) { e.preventDefault(); pick(cur, 'toggle'); }
+  else if (e.key === 'a' && !e.shiftKey) { e.preventDefault(); view.slice(0, shown).forEach((x) => sel.add(idOf(x))); render(); }
+});
+
+setLive(store.get('live', true));
+load();
+</script>
+</body>
+</html>

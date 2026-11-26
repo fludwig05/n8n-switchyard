@@ -1,0 +1,24 @@
+{"id": 1, "tier": "efficient", "ticket": "How do I reset my password if I no longer have access to the email address on my account?"}
+{"id": 2, "tier": "efficient", "ticket": "Where can I download my invoice for March?"}
+{"id": 3, "tier": "efficient", "ticket": "Can I change the display name on my profile?"}
+{"id": 4, "tier": "efficient", "ticket": "What are the limits of the free plan?"}
+{"id": 5, "tier": "efficient", "ticket": "How do I invite a teammate to my workspace?"}
+{"id": 6, "tier": "efficient", "ticket": "Is there a dark mode in the mobile app?"}
+{"id": 7, "tier": "efficient", "ticket": "How do I export my contacts as a CSV file?"}
+{"id": 8, "tier": "efficient", "ticket": "Which payment methods do you accept?"}
+{"id": 9, "tier": "efficient", "ticket": "Do you have an integration with Google Calendar?"}
+{"id": 10, "tier": "efficient", "ticket": "How do I cancel my subscription at the end of the billing period?"}
+{"id": 11, "tier": "efficient", "ticket": "What are your support hours, and in which time zone?"}
+{"id": 12, "tier": "efficient", "ticket": "How do I turn off email notifications for comments?"}
+{"id": 13, "tier": "capable", "ticket": "Since yesterday's migration, sync between our two regions drifts by about 40 minutes. Help us work out which of the three sync settings to change, and in what order, without losing data."}
+{"id": 14, "tier": "capable", "ticket": "Finance reports that the usage-based invoice for Q1 is 18% higher than our own event logs suggest. Walk us through how billing counts events and where the discrepancy could come from."}
+{"id": 15, "tier": "capable", "ticket": "Our API returns 429 errors only for batch jobs during the nightly window, although we are far from the rate limits. Diagnose the possible causes and what we should test first."}
+{"id": 16, "tier": "capable", "ticket": "We want contractors to read project A but never see client data from project B, even through shared dashboards. Propose a permission setup and the edge cases we should check."}
+{"id": 17, "tier": "capable", "ticket": "Under the new data-retention policy, does deleting a user also remove their derived analytics aggregates? Interpret the policy and explain the consequences for our GDPR obligations."}
+{"id": 18, "tier": "capable", "ticket": "Our webhook deliveries arrive out of order, and some are duplicated after retry storms. Design a way to make our consumer idempotent and ordered per resource."}
+{"id": 19, "tier": "capable", "ticket": "Compare polling and webhooks for syncing our ERP, which has 40k records that change unpredictably. Include failure modes and cost."}
+{"id": 20, "tier": "capable", "ticket": "A customer's dashboard numbers changed after we re-imported their data. Work out whether the importer, the deduplication rules or the timezone handling is responsible, and how to verify it."}
+{"id": 21, "tier": "capable", "ticket": "We need to migrate five years of ticket history to a new schema without downtime. Lay out the phases, the rollback plan and the checks at each stage."}
+{"id": 22, "tier": "capable", "ticket": "Our SLA credits were calculated on 30-day months, but the contract says calendar months. Reconcile the two and explain which customers are affected."}
+{"id": 23, "tier": "capable", "ticket": "Our p99 latency doubled after we enabled the new cache. The hit rate rose to 92%, but cold-start misses spike at 03:00, when the nightly export runs. Explain why and what to change."}
+{"id": 24, "tier": "capable", "ticket": "Draft a plan to cut cloud costs by 30% this quarter without touching the two services with active enterprise SLAs. Identify what to measure first."}

@@ -1,0 +1,582 @@
+{
+  "config": "switchyard.toml",
+  "wall_seconds": 204.50673818099312,
+  "results": [
+    {
+      "id": 1,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 5.169242609990761,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 982,
+        "total_tokens": 1039,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 780
+        }
+      },
+      "answer": "If you no longer have access to the email on your account, here\u2019s what usually works:\n\n1. **Look for an alternate verification option** \u2013 On the password reset page, many products offer a link like \u201cI don\u2019t have access to this email\u201d or \u201cVerify your identity.\u201d This may prompt you to answer security questions, provide your full name/username, or enter a phone number on file.\n\n2. **Check for secondary contact methods** \u2013 If you added a phone number or backup email during sign-up, the system may send a one-time code there instead.\n\n3. **Contact support directly** \u2013 Since I don\u2019t have access to your specific product\u2019s recovery system, the fastest path is usually to reach out to the company\u2019s official support team. They can verify your identity through account details, purchase history, or other methods and reset your password for you.\n\nIf you tell me which software product you\u2019re using, I can give you the exact steps or a direct support link.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00020039000000000002,
+      "baseline": 0.0021889
+    },
+    {
+      "id": 2,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 2.8189335460047005,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 553,
+        "total_tokens": 599,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 493
+        }
+      },
+      "answer": "You can download your March invoice by logging into your account, navigating to the **Billing** or **Invoices** section, and selecting March from your list of past invoices. \n\nIf you let me know which software product you're using, I\u2019ll give you the exact steps!",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00011382,
+      "baseline": 0.0012396000000000002
+    },
+    {
+      "id": 3,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 3.0918753610021668,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 508,
+        "total_tokens": 555,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 429
+        }
+      },
+      "answer": "Yes, you can typically change your display name in your account or profile settings. \n\n**General steps:**\n1. Go to **Settings** or **Account**\n2. Select **Profile** or **Personal Information**\n3. Edit your display name and **save** changes\n\nIf you\u2019re using a specific product, let me know which one and I\u2019ll give you exact instructions!",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00010489000000000002,
+      "baseline": 0.0011411000000000001
+    },
+    {
+      "id": 4,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 1.9485722360113868,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 347,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 303
+        }
+      },
+      "answer": "I'd be happy to help! Could you let me know which software product you're referring to? Free plan limits vary by product, and once I know the name, I can give you the exact details.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 7.262e-05,
+      "baseline": 0.0007864000000000001
+    },
+    {
+      "id": 5,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 6.1428723680000985,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 556,
+        "total_tokens": 603,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 514
+        }
+      },
+      "answer": "The exact steps depend on which software you're using. Could you tell me which product you're working with? Once I know, I'll give you the precise instructions for inviting teammates to your workspace.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00011449000000000001,
+      "baseline": 0.0012467000000000001
+    },
+    {
+      "id": 6,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 2.405574507007259,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 456,
+        "total_tokens": 503,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 430
+        }
+      },
+      "answer": "Which software product are you using? Dark mode availability varies by app. Could you specify which one you're referring to?",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 9.449000000000001e-05,
+      "baseline": 0.0010267
+    },
+    {
+      "id": 7,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 3.127604777997476,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 546,
+        "total_tokens": 594,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 378
+        }
+      },
+      "answer": "I'd be happy to help! Could you tell me which software or platform you're using? Contact export steps vary by service (e.g., Gmail/Google Contacts, Outlook, Apple iCloud, a CRM, etc.). \n\nOnce you share the platform, I'll give you the exact steps. In the meantime, here's a quick overview for common services:\n- **Google Contacts**: Select contacts \u2192 `More` \u2192 `Export` \u2192 Choose `CSV` (or `vCard`)\n- **Outlook**: Go to `People` \u2192 `Manage` \u2192 `Export` \u2192 Select `CSV`\n- **Apple iCloud**: `Settings` \u2192 `Contacts` \u2192 `Export vCard` \u2192 Convert to CSV with a tool if needed\n\nLet me know your platform and I'll walk you through it!",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00011256,
+      "baseline": 0.0012252
+    },
+    {
+      "id": 8,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 4.065863406009157,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 44,
+        "completion_tokens": 806,
+        "total_tokens": 850,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 708
+        }
+      },
+      "answer": "Payment methods depend on the specific software product you're using. Could you let me know which product you're asking about? \n\nIn the meantime, most SaaS products accept:\n- Major credit/debit cards (Visa, Mastercard, American Express)\n- PayPal\n- Bank transfers or ACH\n- Occasionally Apple Pay or Google Pay (via integrated processors)\n\nOnce you share the product name, I'll give you the exact accepted methods and any regional limitations.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00016428000000000002,
+      "baseline": 0.0017952
+    },
+    {
+      "id": 9,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 3.995403754990548,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 708,
+        "total_tokens": 754,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 676
+        }
+      },
+      "answer": "Could you specify which software product you're using? Integration availability varies by product, and I'll be happy to check if Google Calendar sync is supported.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00014481999999999999,
+      "baseline": 0.0015806000000000001
+    },
+    {
+      "id": 10,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 12.091786092001712,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 823,
+        "total_tokens": 874,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 638
+        }
+      },
+      "answer": "To cancel your subscription at the end of your billing period:\n\n1. **Log into your account** and go to **Account Settings**, **Billing**, or **Subscription Management**  \n2. **Find your active plan** and select **Cancel subscription**  \n3. **Choose \"End of period\" or \"Keep until next renewal\"** (avoid options that say \"Cancel immediately\")  \n4. **Confirm** and save the change  \n5. **Check for a confirmation email** to verify the timing\n\nThe exact wording varies by platform, but the flow is almost always: `Settings \u2192 Billing/Subscription \u2192 Cancel \u2192 Select renewal timing \u2192 Confirm`.\n\nIf you tell me which product or service you're using, I can give you the exact steps and link. Otherwise, if you're stuck on a specific screen, just describe what you're seeing and I'll walk you through it.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00016817,
+      "baseline": 0.0018361000000000002
+    },
+    {
+      "id": 11,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 4.102849173010327,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 779,
+        "total_tokens": 828,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 714
+        }
+      },
+      "answer": "I'm available 24/7 to assist you. I operate on UTC for consistency, but don't follow a fixed time zone since I'm here whenever you need help. \n\nFor product-specific human support hours and region-based availability, please check your software's support portal or contact the support team directly.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 0.00015923,
+      "baseline": 0.0017383000000000001
+    },
+    {
+      "id": 12,
+      "set": "tickets.jsonl",
+      "label": "efficient",
+      "ok": true,
+      "seconds": 1.9468629879993387,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 330,
+        "total_tokens": 377,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 274
+        }
+      },
+      "answer": "Thanks! Could you let me know which software product or platform you're using? Email notification settings for comments vary by system (e.g., GitHub, WordPress, Jira, Trello, etc.), and I'll give you the exact steps to disable them.",
+      "routed": "efficient",
+      "correct": true,
+      "cost": 6.929000000000001e-05,
+      "baseline": 0.0007495000000000002
+    },
+    {
+      "id": 13,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 41.64508249401115,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 78,
+        "completion_tokens": 284,
+        "total_tokens": 362,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 130
+        }
+      },
+      "answer": "I need more details to give you a safe, ordered plan. Please tell me:\n\n1. **Product name** (e.g., PostgreSQL, MongoDB, Kafka, custom)?\n2. **What are the three sync settings** you can tune? (Names or descriptions)\n3. **Topology**: active\u2013active, active\u2013passive, leader\u2013follower?\n4. **Drift symptom**: Is the 40 min a replication lag metric, timestamp skew, or data divergence?\n5. **Current values** of those three settings?\n6. Any **error logs or alerts** since the migration?\n\nWith that info I can recommend which knob to turn first, second, third\u2014and how to verify no data loss at each step.",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0006638000000000001,
+      "baseline": 0.0006638000000000001
+    },
+    {
+      "id": 14,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 39.07610112699331,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 76,
+        "completion_tokens": 772,
+        "total_tokens": 848,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 120
+        }
+      },
+      "answer": "**How Billing Counts Events**\n\nOur usage-based billing counts **billable events** as they arrive at the ingestion pipeline, not as they appear in your application logs. Key points:\n\n1. **Event definition**: A billable event = any successful `POST /events` (or SDK `track()`) that returns `2xx` and passes validation.\n2. **Deduplication window**: Events with identical `event_id` within 24\u202fh are counted once. Retries with the same ID don\u2019t double-count.\n3. **Timestamp basis**: Billing uses the **ingestion timestamp** (when we receive the event), not the `timestamp` field you send.\n4. **Filters applied before counting**:\n   - Test/development environments (tagged `env:dev|test|staging`) are excluded.\n   - Events from IPs on your internal\u2011IP allowlist are excluded.\n   - Events failing schema validation are rejected and not billed.\n\n---\n\n**Common Sources of an ~18\u202f% Gap**\n\n| Category | What to Check |\n|----------|---------------|\n| **Retry / duplicate logic** | Your client may retry with a *new* `event_id` on transient failures. Each retry becomes a separate billable event. |\n| **Clock skew / late arrivals** | Events sent late (e.g., batched overnight) land in the next billing day but your logs show the original `timestamp`. |\n| **Environment mis\u2011tagging** | A subset of traffic incorrectly tagged `env:prod` (or missing the tag) gets billed. |\n| **Internal\u2011IP list drift** | New office/VPN CIDRs not in the allowlist \u2192 internal traffic counted. |\n| **Schema\u2011validation rejects** | Your logs may include events that later fail validation (e.g., missing required fields). Those are in your logs but not billed. |\n| **SDK buffering** | Mobile/edge SDKs flush on app background/close; crashes can cause partial batches to be re\u2011sent with new IDs. |\n| **Timezone / billing\u2011period boundary** | Billing periods are UTC; your reporting may use a different zone, shifting events across the Q1/Q2 line. |\n\n---\n\n**Quick Debug Steps**\n\n1. **Pull the ingestion log** (Settings \u2192 Billing \u2192 Event Ingestion Log) for Q1 and compare `event_id` sets with your internal store.\n2. **Check duplicate\u2011ID rate**: `SELECT COUNT(*) - COUNT(DISTINCT event_id) FROM ingestion_log WHERE ingested_at BETWEEN '2024-01-01' AND '2024-03-31'`.\n3. **Verify environment tags** on a sample of the \u201cextra\u201d events.\n4. **Confirm internal\u2011IP allowlist** matches current office/VPN ranges.\n5. **Review SDK retry config** \u2013 ensure retries reuse the original `event_id`.\n\nIf you share a few `event_id`s that appear in your logs but not in the ingestion log (or vice\u2011versa), I can trace them through the pipeline and pinpoint the exact cause.",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0017364000000000001,
+      "baseline": 0.0017364000000000001
+    },
+    {
+      "id": 15,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 23.015277209007763,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 76,
+        "completion_tokens": 718,
+        "total_tokens": 794,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 356
+        }
+      },
+      "answer": "**Likely Causes (in priority order):**\n\n1. **Concurrency/burst limits** \u2014 Separate from sustained rate limits; nightly batches may spike parallel connections.\n2. **Infrastructure throttling** \u2014 API gateway, WAF, or LB may enforce per-IP/per-client burst caps during low-traffic windows.\n3. **Downstream dependency saturation** \u2014 Your service calls another system that has nightly maintenance or lower quotas.\n4. **Token/quota misconfiguration** \u2014 Batch jobs use a different API key with stricter limits.\n5. **Request-size or payload limits** \u2014 Batch payloads exceed per-request quotas (often counted as \u201crequests\u201d).\n\n**Test First (quick wins):**\n\n1. **Inspect 429 response headers** \u2014 `Retry-After`, `X-RateLimit-*`, `X-Envoy-RateLimited`, etc. They reveal *which* layer rejects you.\n2. **Log exact concurrency** \u2014 Add timestamps + in-flight request count per batch worker; correlate with 429 spikes.\n3. **Stagger batch start** \u2014 Run same workload 15 min earlier/later; if errors shift, it\u2019s a time-window policy.\n4. **Compare API keys** \u2014 Run a tiny test with the interactive key vs. batch key; different behavior = quota issue.\n5. **Check gateway/LB logs** \u2014 Look for `429` from Envoy, NGINX, Cloudflare, AWS ALB, etc., not just your app.\n\n**Next step:** Grab one 429 response with full headers and share the `Retry-After` / rate-limit headers \u2014 that alone usually pinpoints the layer.",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0016176,
+      "baseline": 0.0016176
+    },
+    {
+      "id": 16,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 30.735253855003975,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 72,
+        "completion_tokens": 1024,
+        "total_tokens": 1096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 463
+        }
+      },
+      "answer": "**Permission Setup**\n\n1. **Project-scoped RBAC**  \n   - Create a `Contractor` role with **read-only** permissions **scoped exclusively to Project A**.  \n   - Assign contractors to this role **only for Project A** \u2014 no global, org-wide, or team-level roles that grant broader access.\n\n2. **Explicit Deny for Project B**  \n   - Apply a **deny rule** on Project B resources (data, dashboards, APIs) for the `Contractor` role.  \n   - Deny takes precedence over any indirect grants (e.g., via teams or shared folders).\n\n3. **Dashboard Isolation**  \n   - Dashboards are **project-bound**: a dashboard lives in one project and inherits its permissions.  \n   - **No cross-project dashboard sharing** unless explicitly allowed *and* filtered by viewer\u2019s project access.  \n   - If shared dashboards are needed, implement **row-level security (RLS)** in the dashboard query layer: every query filters by `project_id IN (viewer_accessible_projects)`.\n\n4. **Data Layer Enforcement**  \n   - All data APIs (REST, GraphQL, SQL) enforce project context via middleware:  \n     `WHERE project_id = 'A' AND user_has_access(user, 'A')`  \n   - Never rely on UI-only hiding.\n\n---\n\n**Edge Cases to Verify**\n\n| # | Scenario | Why It Matters |\n|---|----------|----------------|\n| 1 | Contractor views a dashboard shared *from* Project A user | Must show **only Project A data** \u2014 no Project B widgets or leaky filters |\n| 2 | Dashboard in a \u201cglobal\u201d folder queries multiple projects | RLS must filter rows per viewer \u2014 contractor sees **only Project A rows** |\n| 3 | Contractor added to a team with Project B access | Deny rule on Project B must **override team grant** |\n| 4 | Contractor calls API directly with Project B resource IDs | Returns **403/404** \u2014 no data leakage |\n| 5 | Search/autocomplete suggests Project B client names | Must **exclude Project B entities** from index for this role |\n| 6 | Scheduled report/email from a cross-project dashboard | Delivery to contractor includes **only Project A data** |\n| 7 | Admin impersonates contractor | Sees **exactly what contractor sees** \u2014 no Project B |\n| 8 | Export (CSV/PDF) from shared dashboard | Exported file contains **only Project A data** |\n| 9 | Mobile app caches dashboard data offline | Cache **never includes Project B data**",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0022888,
+      "baseline": 0.0022888
+    },
+    {
+      "id": 17,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 23.29946603400458,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 647,
+        "total_tokens": 716,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 308
+        }
+      },
+      "answer": "I don't have access to your specific data-retention policy document. To give you an accurate interpretation, I'd need to review the actual policy text.\n\n**General GDPR guidance on derived analytics aggregates:**\n\n1. **Personal data scope** \u2013 If aggregates can be linked (directly or indirectly) to an identifiable individual, they remain *personal data* under GDPR Art. 4(1) and are subject to erasure rights (Art. 17).\n\n2. **True anonymization** \u2013 Only if aggregation irreversibly prevents re\u2011identification (per WP29/EDPB guidelines) does the data fall outside GDPR. Mere pseudonymization is insufficient.\n\n3. **Typical policy language** \u2013 Many retention policies distinguish between:\n   - *Raw personal data* \u2192 deleted on user deletion\n   - *Pseudonymized/derived analytics* \u2192 retained for a fixed period (e.g., 13 months) then auto\u2011deleted\n   - *Fully anonymized statistical aggregates* \u2192 retained indefinitely\n\n**Consequences for your GDPR obligations:**\n- If your policy retains *pseudonymized* aggregates after user deletion, you must still honor erasure requests for those records unless you can prove they\u2019re truly anonymous.\n- Document your anonymization methodology and conduct a DPIA if aggregates are retained.\n- Ensure your privacy notice explains what happens to derived data upon account deletion.\n\n**Next steps:** Please share the policy excerpt (or point me to the internal doc) so I can confirm whether your \u201cderived analytics aggregates\u201d are classified as anonymized, pseudonymized, or personal data\u2014and whether the deletion workflow actually purges them.",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0014579,
+      "baseline": 0.0014579
+    },
+    {
+      "id": 18,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 44.35140008700546,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 70,
+        "completion_tokens": 1024,
+        "total_tokens": 1094,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136
+        }
+      },
+      "answer": "**Idempotent, Per-Resource Ordered Webhook Consumer Design**\n\n## Core Principles\n1. **Idempotency keys** \u2014 deduplicate retries\n2. **Per-resource sequencing** \u2014 enforce order only where needed\n3. **Exactly-once processing** \u2014 combine both guarantees\n\n---\n\n## Architecture\n\n```\nWebhook \u2192 [Ingress] \u2192 [Dedupe Store] \u2192 [Per-Resource Queue] \u2192 [Processor] \u2192 [State Store]\n```\n\n### 1. Idempotency Layer (Deduplication)\n- **Key**: `idempotency_key = webhook_id` (provider) or `hash(payload + timestamp)`\n- **Store**: Redis SET with TTL (24-72h) or DB unique index\n- **Check**: `SETNX key \"processing\" EX 86400` \u2192 if false, ACK immediately (duplicate)\n- **Complete**: On success, `SET key \"done\" EX 86400`; on failure, `DEL key` for retry\n\n### 2. Per-Resource Ordering\n- **Partition key**: `resource_type:resource_id` (e.g., `order:123`, `user:456`)\n- **Sequence token**: Provider's `event_seq` or your logical clock (increment per resource)\n- **Queue**: One consumer group per partition (Kafka, SQS FIFO, Redis Streams, or in-memory with leader election)\n\n### 3. Processor Logic\n```python\nasync def handle(event):\n    resource_key = f\"{event.resource_type}:{event.resource_id}\"\n    \n    # 1. Idempotency check\n    if not dedupe.claim(event.idempotency_key):\n        return ACK  # duplicate\n    \n    # 2. Wait for turn (per-resource sequence)\n    await sequencer.wait_for(resource_key, event.sequence)\n    \n    # 3. Process with optimistic locking\n    current_version = await state.get_version(resource_key)\n    if event.version <= current_version:\n        dedupe.release(event.idempotency_key)  # stale, allow reprocess\n        return ACK\n    \n    await business_logic(event)\n    await state.set_version(resource_key, event.version)\n    dedupe.confirm(event.idempotency_key)\n    sequencer.advance(resource_key)\n```\n\n---\n\n## Implementation Options\n\n| Component | Low Scale | High Scale |\n|-----------|-----------|------------|\n| **Dedupe** | Redis SET / Postgres unique index | Redis Cluster / Cassandra |\n| **Sequencing** | In-memory map + mutex | Kafka (partition=resource) / SQS FIFO / Redis Streams consumer groups |\n| **State** | DB row version column | Same + read replicas |\n\n---\n\n## Critical Details\n\n- **Webhook ACK fast** \u2014 respond 2xx < 5s; do async work after\n- **Sequence gaps** \u2014 if provider doesn't send seq, generate: `seq = max(seq, last_seen+1)` per resource\n- **Poison pills** \u2014 dead-letter after N retries; alert, don't block partition\n- **Clock skew** \u2014 use provider's timestamp only for tie-breaking; trust sequence numbers\n- **Horizontal scaling** \u2014 partition by `resource_key`; sticky routing to same consumer instance\n\n---\n\n## Minimal Viable Setup (Start Here)\n1. Add `X-Idempotency-Key` header requirement to webhook senders\n2. Redis: `SETNX idemp:{key} 1 EX 86400` \u2192 process \u2192 `SET idemp:{key} 2`\n3. Single consumer process with in-memory `asyncio.Queue` per `resource_key`\n4. DB `resource_version` column + `WHERE version = expected` update\n\n---\n\n## Monitoring\n- **Dedupe hit rate** (should be low; high = retry storm)\n- **Queue lag per resource** (alert on >100 or >30s)\n- **Processing latency p99** per resource type\n- **Dead-letter queue size**\n\nThis gives you exactly-once semantics per resource with global",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0022878,
+      "baseline": 0.0022878
+    },
+    {
+      "id": 19,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 47.750336329001584,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 66,
+        "completion_tokens": 1024,
+        "total_tokens": 1090,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        }
+      },
+      "answer": "**Polling vs. Webhooks \u2013 40\u202fk ERP records, change pattern unpredictable**\n\n| Aspect | Polling (pull) | Webhooks (push) |\n|--------|----------------|-----------------|\n| **How it works** | Your app calls the ERP API on a schedule (e.g., every 5\u202fmin, 15\u202fmin, 1\u202fh) and asks \u201cwhat changed since *t*?\u201d. | ERP calls a URL you expose whenever a record is created/updated/deleted. |\n| **Latency** | Bounded by poll interval. 5\u202fmin \u2192 up to 5\u202fmin stale; 1\u202fh \u2192 up to 1\u202fh stale. | Near\u2011real\u2011time (seconds). |\n| **API load on ERP** | **Predictable**: *polls \u00d7 page\u2011size* requests per interval. 40\u202fk records \u2192 ~40\u202fk/interval if you fetch all, or fewer with delta tokens. | **Burst\u2011y**: one HTTP POST per change. If 40\u202fk records change in a short window you get 40\u202fk POSTs in seconds. |\n| **Your infra load** | Constant, low\u2011rate background workers. Easy to size. | Spike\u2011y; need queue / autoscaling to absorb bursts. |\n| **Implementation effort** | Simple: scheduler + cursor/last\u2011modified token. | Requires public HTTPS endpoint, signature verification, retry logic, idempotency keys. |\n| **Reliability / Failure modes** | \u2022 **Missed changes** if cursor token is lost or API returns incomplete delta.<br>\u2022 **Back\u2011pressure**: long polls can time\u2011out; you can retry safely.<br>\u2022 **Duplicates** only if you reprocess same page. | \u2022 **Lost deliveries** if ERP can\u2019t reach you (network, firewall, DNS).<br>\u2022 **Out\u2011of\u2011order** arrivals \u2013 need version/timestamp ordering.<br>\u2022 **Replay attacks** if signatures not verified.<br>\u2022 **Endpoint downtime** \u2192 ERP may drop events or retry (depends on ERP). |\n| **Recovery** | Re\u2011run last poll with stored cursor; full re\u2011sync is trivial (just walk from epoch). | Must implement **dead\u2011letter queue** + **replay API** (or ask ERP to resend). If ERP has no replay, you need a periodic \u201ccatch\u2011up\u201d poll anyway. |\n| **Cost (rough estimate, cloud\u2011hosted)** | \u2022 1 poll/5\u202fmin \u00d7 288/day \u00d7 1\u202freq \u2248 8.6\u202fk requests/day.<br>\u2022 At $0.01/10\u202fk API calls \u2192 **\u2248 $0.01/day**.<br>\u2022 Compute: tiny (cron + lambda). | \u2022 1 webhook per change. Worst\u2011case 40\u202fk changes/day \u2192 40\u202fk POSTs/day.<br>\u2022 Ingress bandwidth + function invocations \u2248 $0.10\u2013$0.30/day (AWS API\u202fGateway + Lambda).<br>\u2022 Add queue (SQS) + DLQ \u2192 few cents more. |\n| **Scalability** | Linear with poll frequency; you control rate. | Must handle peak burst; autoscale or provisioned concurrency needed. |\n| **Security** | Auth via API key/OAuth on each GET. | Must verify HMAC / JWT per POST; expose only HTTPS endpoint. |\n| **When to choose** | \u2022 Change volume low\u2011to\u2011moderate, or you can tolerate minutes\u2011to\u2011hours latency.<br>\u2022 Simpler ops, no public endpoint.<br>\u2022 ERP lacks reliable webhook retry/replay. | \u2022 Business needs sub\u2011minute freshness.<br>\u2022 Change rate high but bursty (e.g., batch imports).<br>\u2022 ERP offers signed webhooks with retry + replay. |\n\n### Quick Decision Checklist\n| Question | Yes \u2192 Webhooks | No \u2192 Polling |\n|----------|----------------|--------------|\n| Need \u2264\u202f30\u202fs data freshness? | \u2705 | |\n| ERP guarantees \u2265\u202f3 retries + replay API? | \u2705 | |\n| Can you run a public HTTPS endpoint with HMAC verification? | \u2705 | |\n| Change bursts >\u202f5\u202fk events/min possible? | \u2705 (if you can autoscale) | |\n| Team prefers minimal ops overhead? | | \u2705 |\n| Budget extremely tight (sub\u2011$0.05/day)? | | \u2705 |\n\n### Recommended Hybrid for Your Case\n",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0022858,
+      "baseline": 0.0022858
+    },
+    {
+      "id": 20,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 123.00443830400764,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 75,
+        "completion_tokens": 1024,
+        "total_tokens": 1099,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 80
+        }
+      },
+      "answer": "## Troubleshooting Dashboard Number Changes After Re-import\n\n### Quick Isolation Strategy\n\n| Suspect | Key Test | Expected if Guilty |\n|---------|----------|-------------------|\n| **Importer** | Compare raw imported rows vs. source file (row counts, sums, nulls) | Mismatch at ingestion |\n| **Deduplication** | Count unique keys pre- vs. post-dedup; check `deleted`/`merged` audit rows | Row count drops, totals shift |\n| **Timezone** | Bucket same timestamps by UTC vs. [REDACTED] day; compare daily aggregates | Day-boundary shifts move revenue/counts across dates |\n\n---\n\n### Step-by-Step Verification\n\n#### 1. **Baseline: Freeze a Known Snapshot**\n```sql\n-- Before any investigation, snapshot the current dashboard query result\nCREATE TEMP TABLE dashboard_snapshot AS \nSELECT * FROM dashboard_metrics WHERE customer_id = 'X' AND date >= '2024-01-01';\n```\n\n#### 2. **Test Importer Fidelity**\n```sql\n-- Compare source file to staging table (post-import, pre-dedup)\nSELECT \n  'source' AS src, COUNT(*), SUM(amount), MIN(ts), MAX(ts) FROM source_file\nUNION ALL\nSELECT \n  'staging' AS src, COUNT(*), SUM(amount), MIN(ts), MAX(ts) FROM staging_events\n  WHERE import_batch_id = 'latest';\n```\n- **Mismatch here \u2192 Importer bug** (parsing, encoding, dropped rows, type coercion).\n\n#### 3. **Test Deduplication Impact**\n```sql\n-- Row reduction at each dedup stage\nSELECT \n  'post_import' AS stage, COUNT(*) FROM staging_events WHERE batch = 'latest'\nUNION ALL\nSELECT 'post_dedup', COUNT(*) FROM deduped_events WHERE batch = 'latest'\nUNION ALL\nSELECT 'final', COUNT(*) FROM fact_events WHERE batch = 'latest';\n\n-- Find specific keys that changed\nSELECT key, COUNT(*) c FROM staging_events WHERE batch = 'latest'\nGROUP BY key HAVING COUNT(*) > 1\nEXCEPT\nSELECT key, COUNT(*) FROM fact_events WHERE batch = 'latest' GROUP BY key;\n```\n- **Rows disappear or values change here \u2192 Deduplication rules** (wrong key, aggressive merge, timestamp tie-breaker).\n\n#### 4. **Test Timezone Handling**\n```sql\n-- Compare daily aggregates in UTC vs. customer TZ (e.g., America/Los_Angeles)\nWITH utc_daily AS (\n  SELECT DATE(ts AT TIME ZONE 'UTC') d, SUM(amount) FROM fact_events GROUP BY 1\n),\n[REDACTED]_daily AS (\n  SELECT DATE(ts AT TIME ZONE 'America/Los_Angeles') d, SUM(amount) FROM fact_events GROUP BY 1\n)\nSELECT \n  COALESCE(u.d, l.d) AS day,\n  u.amount AS utc_total,\n  l.amount AS [REDACTED]_total,\n  u.amount - l.amount AS diff\nFROM utc_daily u FULL JOIN [REDACTED]_daily l ON u.d = l.d\nWHERE u.amount != l.amount OR u.amount IS NULL OR l.amount IS NULL\nORDER BY day;\n```\n- **Non-zero diff on boundary days \u2192 Timezone shift** (especially DST transitions).\n\n#### 5. **End-to-End Reconciliation**\nPick 3-5 specific dates where dashboard changed most. For each:\n1. Pull source rows for that date (source TZ)\n2. Trace through staging \u2192 dedup \u2192 fact\n3. Verify the final fact row matches dashboard\n\n---\n\n### Decision Tree\n\n```\nDashboard changed?\n\u251c\u2500 Raw import \u2260 source file? \u2192 IMPORTER (parser, encoding, batch logic)\n\u251c\u2500 Deduped \u2260 raw import?     \u2192 DEDUPLICATION (key def, tie-break, soft-delete)\n\u251c\u2500 Fact daily (UTC) \u2260 Fact daily ([REDACTED] TZ)? \u2192 TIMEZONE (bucketing, DST)\n\u2514\u2500 All match but dashboard differs? \u2192 Dashboard query / materialized view lag\n```\n\n---\n\n### Minimal Verification Checklist (Run in Order)\n\n1. [ ] **Row-count parity**: `source == staging == fact` (or documented dedup loss)\n2. [ ] **Sum parity**: `SUM(amount)` at each stage\n3. [ ] **Key uniqueness**: `COUNT(DISTINCT",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0022903000000000003,
+      "baseline": 0.0022903000000000003
+    },
+    {
+      "id": 21,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 62.24466322999797,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 70,
+        "completion_tokens": 1024,
+        "total_tokens": 1094,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        }
+      },
+      "answer": "**Migration Plan \u2013 Five\u2011Year Ticket History to New Schema (Zero\u2011Downtime)**  \n\n---\n\n### Phase\u202f1 \u2013 Preparation & Validation  \n1. **Inventory & Baseline**  \n   - Export current schema DDL, row counts, index sizes, and any foreign\u2011key relationships.  \n   - Capture a snapshot of recent ticket activity (last 24\u202fh) for later comparison.  \n\n2. **Schema Design Review**  \n   - Verify new schema matches all required fields, constraints, partitioning strategy, and retention policies.  \n   - Run automated schema\u2011diff tools against a staging copy.  \n\n3. **Tooling & Scripts**  \n   - Build idempotent migration scripts (DDL + data\u2011copy) using a change\u2011data\u2011capture (CDC) framework or bulk\u2011copy with batch windows.  \n   - Prepare a **dual\u2011write shim** in the application layer that writes to both old and new tables (feature\u2011flagged).  \n\n4. **Performance Baseline**  \n   - Run read/write latency benchmarks on the current system.  \n   - Record CDC lag, replication lag, and storage utilization.  \n\n**Checks**  \n- All scripts pass unit\u2011test suite on a copy of production data.  \n- Dual\u2011write shim compiles and passes integration tests.  \n- Rollback scripts (DDL drop, data truncate) are version\u2011controlled and tested.  \n\n**Rollback** \u2013 If any script fails in staging, abort; no production impact.\n\n---\n\n### Phase\u202f2 \u2013 Shadow\u2011Write & CDC Sync (Read\u2011Only Validation)  \n1. **Enable Dual\u2011Write (shadow mode)**  \n   - Deploy shim with feature flag **off** for reads, **on** for writes only.  \n   - Verify writes appear in both old and new tables for a 30\u2011minute window.  \n\n2. **Initial Bulk Load**  \n   - Run batch copy of historic data (5\u202fyears) into new tables in chronological chunks (e.g., month\u2011by\u2011month).  \n   - Use `INSERT \u2026 SELECT` with `WHERE` clauses to keep each batch <\u202f5\u202fmin.  \n\n3. **CDC Catch\u2011Up**  \n   - Start CDC stream from the point where bulk load began.  \n   - Monitor lag; target <\u202f30\u202fs.  \n\n4. **Read\u2011Only Validation**  \n   - Run a suite of read\u2011only queries (search, reporting, analytics) against the new schema on a read\u2011replica.  \n   - Compare row counts, checksum aggregates, and key business metrics with the old schema.  \n\n**Checks**  \n- Write\u2011path latency unchanged (\u2264\u202f5\u202f% increase).  \n- CDC lag <\u202f30\u202fs for >\u202f95\u202f% of interval.  \n- Data\u2011integrity checksums match 100\u202f% for sampled partitions.  \n\n**Rollback** \u2013 Disable dual\u2011write flag; discard new tables; no schema changes committed.\n\n---\n\n### Phase\u202f3 \u2013 Controlled Cut\u2011Over (Read\u2011Write Switch)  \n1. **Feature\u2011Flag Flip**  \n   - In a single deployment, toggle the shim to **read from new schema** while keeping dual\u2011write active for a safety window (15\u202fmin).  \n\n2. **Smoke\u2011Test Suite**  \n   - Execute critical user flows (ticket create, update, search, export) against production.  \n   - Verify audit logs, notifications, and downstream services receive correct data.  \n\n3. **Monitoring Dashboard**  \n   - Track error rates, latency, CDC lag, and replication health in real time.  \n\n4. **Finalize**  \n   - After 15\u202fmin with zero critical errors, disable writes to old tables (drop triggers, revoke write grants).  \n   - Rename/alias new tables to canonical names.  \n\n**Checks**  \n- Error rate <\u202f0.1\u202f% on ticket\u2011create/update APIs.  \n- 99.9\u202fth\u2011percentile latency \u2264\u202fbaseline\u202f+\u202f5\u202f%.  \n- All downstream consumers (search index, analytics warehouse) show fresh data.  \n\n**Rollback** \u2013 Re\u2011enable writes to old tables, revert feature flag, re\u2011point reads to old schema (\u2264\u202f2\u202fmin). All changes are reversible DDL (rename back, recreate triggers).\n\n---\n\n### Phase\u202f4 \u2013 Post\u2011Cut\u2011Over Clean\u2011",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0022878,
+      "baseline": 0.0022878
+    },
+    {
+      "id": 22,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 36.21372399199754,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 725,
+        "total_tokens": 794,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 137
+        }
+      },
+      "answer": "I don't have access to your contracts, billing systems, or customer data, so I can't perform the actual reconciliation or identify specific affected customers. However, here's how to approach this systematically:\n\n## Reconciliation Framework\n\n**1. Quantify the discrepancy per month type:**\n| Month Length | 30-day calc | Calendar month | Difference |\n|--------------|-------------|----------------|------------|\n| 28 days (Feb) | 30 | 28 | +2 days credited |\n| 29 days (Feb leap) | 30 | 29 | +1 day credited |\n| 30 days | 30 | 30 | 0 |\n| 31 days | 30 | 31 | -1 day credited |\n\n**2. Impact direction:**\n- **Customers over-credited**: February (28/29-day months) \u2014 they received credits for 30 days instead of actual calendar days\n- **Customers under-credited**: 31-day months (Jan, Mar, May, Jul, Aug, Oct, Dec) \u2014 they received credits for 30 days instead of 31\n\n## Required Data to Identify Affected Customers\n\nYou'll need to pull:\n1. **Contract repository**: All contracts with \"calendar month\" SLA language\n2. **Billing records**: SLA credits issued per customer per month (last 12-24 months)\n3. **Service downtime logs**: Actual outage minutes per customer per calendar month\n4. **Customer segmentation**: Which customers had SLA-eligible incidents in affected months\n\n## SQL/Analysis Approach (Pseudocode)\n\n```sql\n-- For each customer with calendar-month contracts:\nSELECT \n  customer_id,\n  contract_id,\n  SUM(CASE WHEN month_length = 28 THEN 2\n           WHEN month_length = 29 THEN 1\n           WHEN month_length = 31 THEN -1\n           ELSE 0 END) * daily_credit_rate AS net_credit_delta\nFROM billing_records\nJOIN contracts ON ...\nJOIN calendar_months ON ...\nWHERE credit_calculation_method = '30_day_fixed'\nGROUP BY customer_id, contract_id\nHAVING net_credit_delta != 0;\n```\n\n## Next Steps\n\n1. **Run the above analysis** against your billing database\n2. **Segment results**: \n   - Net positive delta \u2192 customer owes refund (over-credited)\n   - Net negative delta \u2192 you owe customer (under-credited)\n3. **Prioritize**: Large-enterprise contracts, high-credit-volume customers, near-renewal accounts\n4. **Communicate proactively** with affected customers before they discover it\n\nWould you like a template for the customer communication once you have the list?",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0016295000000000003,
+      "baseline": 0.0016295000000000003
+    },
+    {
+      "id": 23,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 22.43450305200531,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 560,
+        "total_tokens": 646,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 298
+        }
+      },
+      "answer": "**Why:** The nightly export does a full-table scan, flooding the cache with one-time-use keys and evicting the hot working set (cache pollution). When the export finishes at ~03:00, the cache is full of cold export data, so the next wave of real requests all miss simultaneously \u2192 thundering herd on the backend \u2192 p99 spikes. The 92% overall hit rate hides this brief, catastrophic miss storm.\n\n**What to change:**\n1. **Isolate the export** \u2013 run it against a read-replica or with `SELECT /*+ NO_CACHE */` / a dedicated cache namespace so it doesn\u2019t touch the primary cache.\n2. **Pre-warm** \u2013 after the export, asynchronously repopulate the top\u2011N hot keys (from yesterday\u2019s access logs) before traffic ramps up.\n3. **Stale-while-revalidate / async fill** \u2013 serve stale cache entries while refreshing in background to avoid synchronous backend hammering on miss.\n4. **Resize / partition** \u2013 give the hot set a protected LRU partition (or increase total size) so export scans can\u2019t evict it.\n5. **Shift the window** \u2013 if possible, move the export to a lower-traffic slot.",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.001275,
+      "baseline": 0.001275
+    },
+    {
+      "id": 24,
+      "set": "tickets.jsonl",
+      "label": "capable",
+      "ok": true,
+      "seconds": 42.02550918700581,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 942,
+        "total_tokens": 1011,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 214
+        }
+      },
+      "answer": "**What to measure first:**  \nBaseline **monthly spend per service/account/tag** (excluding the two SLA-backed services) + **utilization metrics** (CPU, memory, storage, network) for all non-SLA workloads. This gives you the cost\u2011allocation map and the utilization floor to target.\n\n---\n\n### 30% Cost\u2011Cut Plan (this quarter)\n\n| Week | Action | Owner | Success Metric |\n|------|--------|-------|----------------|\n| 1\u20112 | **Full cost inventory** \u2013 pull detailed billing export, tag all resources, isolate non\u2011SLA services. | FinOps/Cloud Ops | 100% of spend tagged; non\u2011SLA baseline established. |\n| 2\u20113 | **Identify waste** \u2013 find idle/under\u2011utilized instances, unattached disks, stale snapshots, orphaned load balancers, unused IP addresses. | Cloud Ops | List of \u226530% of non\u2011SLA resources flagged for termination/rightsizing. |\n| 3\u20114 | **Rightsizing & modernizing** \u2013 downsize over\u2011provisioned VMs, move batch/worker workloads to spot/preemptible, adopt Graviton/ARM where compatible. | Engineering | \u226515% compute cost reduction on targeted workloads. |\n| 4\u20115 | **Storage tiering & cleanup** \u2013 move infrequent data to IA/Glacier, delete orphaned volumes, enable lifecycle policies. | Data/Cloud Ops | \u226510% storage cost reduction. |\n| 5\u20116 | **Reserved/ Savings Plans** \u2013 purchase 1\u2011yr/3\u2011yr RIs or Compute Savings Plans for steady\u2011state non\u2011SLA workloads. | FinOps | Commit covering \u226570% of predictable non\u2011SLA spend. |\n| 6\u20117 | **Governance guardrails** \u2013 enforce tagging policy, set budget alerts at 80% of target, auto\u2011shutdown dev/test after hours. | Cloud Ops/FinOps | Zero untagged resources; alerts firing on overspend. |\n| 8\u201110 | **Iterate & validate** \u2013 re\u2011measure spend weekly, adjust rightsizing, expand spot usage, negotiate enterprise discounts on remaining spend. | FinOps | Cumulative non\u2011SLA spend \u219330% vs. baseline. |\n| 11\u201112 | **Lock\u2011in & report** \u2013 finalize RIs/SPs, document savings, hand off ongoing monitoring to FinOps. | FinOps | Verified 30% reduction; run\u2011rate <70% of original non\u2011SLA spend. |\n\n**Key constraints:**  \n- No changes to the two enterprise\u2011SLA services (exclude from all actions).  \n- All changes gated by change\u2011management and rollback plan.\n\n**Quick win checklist (first 2 weeks):**  \n- Delete all unattached EBS volumes & snapshots >30\u202fdays old.  \n- Stop/terminate instances with <10% avg CPU over 14\u202fdays (non\u2011prod).  \n- Enable S3 Intelligent\u2011Tiering on all non\u2011SLA buckets.  \n\nTrack the **non\u2011SLA spend % of total** weekly; when it hits \u226470% of the original baseline, you\u2019ve met the 30% target.",
+      "routed": "capable",
+      "correct": true,
+      "cost": 0.0021069,
+      "baseline": 0.0021069
+    }
+  ]
+}

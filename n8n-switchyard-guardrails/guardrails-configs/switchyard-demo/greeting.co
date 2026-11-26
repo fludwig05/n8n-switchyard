@@ -1,0 +1,13 @@
+import core
+import llm
+
+flow main
+  activate llm continuation
+  activate greeting
+
+flow greeting
+  user expressed greeting
+  bot say something like "I don't like to greet you"
+
+flow user expressed greeting
+  user said "hi" or user said "hello" or user said "good morning"

@@ -1,0 +1,32 @@
+# Switchyard routes for NVIDIA Nemotron and OpenAI GPT-4o mini.
+# Set NVIDIA_API_KEY and OPENAI_API_KEY in the switchyard-manager container.
+# Keep the credentials in .env, never in this file.
+schema_version = 1
+
+[llm_clients.nvidia]
+format = "openai_chat"
+base_url = "https://integrate.api.nvidia.com/v1"
+api_key_env = "NVIDIA_API_KEY"
+
+[llm_clients.openai]
+format = "openai_chat"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[targets.nemotron]
+id = "nvidia/nemotron-3.5-lightning-30b-a3b"
+llm_client = "nvidia"
+
+[targets.openai_mini]
+id = "gpt-4o-mini"
+llm_client = "openai"
+
+[routes.nemotron]
+id = "switchyard/nemotron"
+type = "passthrough"
+target = "nemotron"
+
+[routes.openai_mini]
+id = "switchyard/openai-mini"
+type = "passthrough"
+target = "openai_mini"

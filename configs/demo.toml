@@ -1,0 +1,8 @@
+# Test server startup without a provider credential. Replace with your own TOML.
+schema_version = 1
+
+[targets]
+
+[routes.demo]
+id = "switchyard/demo"
+type = "noop"

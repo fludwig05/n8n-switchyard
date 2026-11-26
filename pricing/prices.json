@@ -1,0 +1,8 @@
+{
+  "currency": "USD",
+  "per_tokens": 1000000,
+  "reference_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "cheap_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "note": "Prices are looked up automatically from OpenRouter's public catalog (refreshed daily). Add a model under 'models' to override the lookup, for example \"gpt-4o-mini\": {\"input\": 0.15, \"output\": 0.60} (price per 'per_tokens' tokens). Models on this machine or a private network are counted as free unless you list a price here.",
+  "models": {}
+}
